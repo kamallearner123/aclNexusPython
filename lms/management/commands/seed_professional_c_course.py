@@ -3,7 +3,6 @@ import os
 import re
 from datetime import date
 from pathlib import Path
-from bs4 import BeautifulSoup
 from django.core.management.base import BaseCommand
 from lms.models import (
     Course,
@@ -190,8 +189,10 @@ def _strip_question_prefix(html_str: str) -> str:
     return re.sub(r"^\s*(?:Q\s*\d+\s*[:\.\)]\s*|\d+\s*[\.\)]\s*)", "", html_str.strip(), flags=re.I)
 
 
-def _convert_quizzes_to_lms_mcqs(soup: BeautifulSoup, article) -> int:
+def _convert_quizzes_to_lms_mcqs(soup, article) -> int:
     """Convert .quiz-container blocks (both button and radio formats) into LMS .mcq-container elements."""
+    from bs4 import BeautifulSoup
+
     converted = 0
     for quiz_box in list(article.find_all(class_="quiz-container")):
         questions = quiz_box.find_all(class_="quiz-question")
@@ -333,6 +334,8 @@ def _normalize_code_and_diagrams(article):
 
 def parse_chapter_html(file_path: str) -> tuple[str, int]:
     """Parse a chapter HTML file into clean LMS lesson HTML and return (html, mcq_count)."""
+    from bs4 import BeautifulSoup
+
     with open(file_path, "r", encoding="utf-8", errors="replace") as fp:
         raw_html = fp.read()
 
