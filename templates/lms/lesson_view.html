@@ -6,6 +6,7 @@
 
 {% block extra_head %}
 <link rel="stylesheet" href="{% static 'css/material_styles.css' %}">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/dracula.min.css">
 <style>
@@ -93,6 +94,19 @@
     background: #f8fafc;
     font-weight: 700;
     color: #0f172a;
+}
+
+/* KaTeX Math Rendering Styles */
+.lesson-textbook-content .katex {
+    font-size: 1.04em;
+    color: inherit;
+}
+.lesson-textbook-content .katex-display {
+    margin: 0.9rem 0;
+    padding: 0.25rem 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
 }
 
 /* Interactive MCQ Quiz Styles */
@@ -577,6 +591,9 @@
 
 </div>
 
+<!-- KaTeX LaTeX Math Renderer -->
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+
 <!-- CodeMirror Syntax Highlighter & Multi-Language Scripts -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
@@ -600,6 +617,15 @@ document.addEventListener('DOMContentLoaded', function() {
     const codeBlocks = document.querySelectorAll('.lesson-textbook-content pre');
 
     codeBlocks.forEach((pre, idx) => {
+        // Preserve ASCII diagrams and explicitly marked non-sandbox preformatted blocks
+        if (
+            pre.hasAttribute('data-no-sandbox') ||
+            pre.classList.contains('ascii-diagram') ||
+            pre.closest('.diagram-box, .diagram-container')
+        ) {
+            return;
+        }
+
         const codeElem = pre.querySelector('code') || pre;
         const rawCode = (codeElem.textContent || '').trim();
         if (!rawCode) return;
@@ -611,9 +637,45 @@ document.addEventListener('DOMContentLoaded', function() {
 
         const classes = ((codeElem.className || '') + ' ' + (pre.className || '')).toLowerCase();
         
-        if (classes.includes('language-c') || classes.includes('lang-c') || classes.includes('language-cpp') || classes.includes('lang-cpp') || classes.includes('language-h')) {
+        if (/\b(?:language-cpp|lang-cpp|language-c\+\+)\b/.test(classes)) {
+            cmMode = 'text/x-c++src';
+            langBadge = 'C++';
+            isPython = false;
+        } else if (/\b(?:language-cmake)\b/.test(classes)) {
+            cmMode = 'shell';
+            langBadge = 'CMAKE';
+            isPython = false;
+        } else if (/\b(?:language-css)\b/.test(classes)) {
+            cmMode = 'css';
+            langBadge = 'CSS';
+            isPython = false;
+        } else if (/\b(?:language-c|lang-c|language-h)\b/.test(classes)) {
             cmMode = 'text/x-csrc';
-            langBadge = classes.includes('cpp') ? 'C++' : 'EMBEDDED C';
+            langBadge = 'C / SYSTEMS';
+            isPython = false;
+        } else if (/\b(?:language-ld)\b/.test(classes)) {
+            cmMode = 'text/x-csrc';
+            langBadge = 'LINKER SCRIPT (.LD)';
+            isPython = false;
+        } else if (/\b(?:language-gdb)\b/.test(classes)) {
+            cmMode = 'shell';
+            langBadge = 'GDB DEBUGGER';
+            isPython = false;
+        } else if (/\b(?:language-makefile|language-make)\b/.test(classes)) {
+            cmMode = 'shell';
+            langBadge = 'MAKEFILE';
+            isPython = false;
+        } else if (/\b(?:language-assembly|language-asm)\b/.test(classes)) {
+            cmMode = 'text/x-csrc';
+            langBadge = 'ASSEMBLY';
+            isPython = false;
+        } else if (/\b(?:language-dockerfile|language-docker)\b/.test(classes)) {
+            cmMode = 'shell';
+            langBadge = 'DOCKERFILE';
+            isPython = false;
+        } else if (/\b(?:language-text|language-plaintext)\b/.test(classes)) {
+            cmMode = 'shell';
+            langBadge = 'TERMINAL / OUTPUT';
             isPython = false;
         } else if (classes.includes('javascript') || classes.includes('language-js') || classes.includes('lang-js')) {
             cmMode = 'javascript';
@@ -774,6 +836,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Initialize Interactive MCQs
     initLessonMCQs();
+
+    // Render LaTeX Math Expressions (KaTeX) across lesson prose & MCQs
+    renderLessonMath();
 
     // Initialize Interactive Lesson Completion Toggles
     initLessonCompletionToggles();
@@ -1098,6 +1163,10 @@ function initLessonMCQs() {
             retryBtn.classList.remove('hidden');
 
             const isCorrect = selectedOption.getAttribute('data-correct') === 'true';
+            const customExplanation =
+                selectedOption.getAttribute('data-explanation') ||
+                container.getAttribute('data-explanation') ||
+                '';
 
             if (isCorrect) {
                 correctAnswers.add(qIdx);
@@ -1110,7 +1179,7 @@ function initLessonMCQs() {
                         <div class="mcq-alert-icon">✓</div>
                         <div class="space-y-0.5 flex-1">
                             <strong class="block font-bold text-emerald-900 text-sm">Correct! Outstanding job.</strong>
-                            <p class="text-xs text-emerald-800 leading-relaxed">You selected the right answer and verified your understanding of this topic.</p>
+                            <p class="text-xs text-emerald-800 leading-relaxed">${customExplanation || 'You selected the right answer and verified your understanding of this topic.'}</p>
                         </div>
                     </div>
                 `;
@@ -1137,7 +1206,7 @@ function initLessonMCQs() {
                         <div class="mcq-alert-icon">✗</div>
                         <div class="space-y-0.5 flex-1">
                             <strong class="block font-bold text-rose-900 text-sm">Incorrect choice.</strong>
-                            <p class="text-xs text-rose-800 leading-relaxed">That wasn't quite right. Review the correct answer highlighted in green above, or click <strong>Try Again</strong> to retry.</p>
+                            <p class="text-xs text-rose-800 leading-relaxed">${customExplanation || "That wasn't quite right. Review the correct answer highlighted in green above, or click <strong>Try Again</strong> to retry."}</p>
                         </div>
                     </div>
                 `;
@@ -1256,6 +1325,184 @@ function initLessonCompletionToggles() {
                 form.submit();
             });
         });
+    });
+}
+
+// ==========================================
+// KaTeX LaTeX Math Renderer (Currency-Safe)
+// ==========================================
+function recoverEscapedLatex(text) {
+    // Recover LaTeX commands corrupted when authored in non-raw Python/JS strings
+    // (e.g. \text -> <TAB>ext, \to -> <TAB>o, \frac -> <FF>rac, \vec -> <VT>ec, \rangle -> <CR/LF>angle)
+    return text
+        .replace(/\t(?=(?:ext|imes|au|heta)\b|o(?=\s|\$))/g, '\\t')
+        .replace(/\x0c(?=(?:rac|orall)\b)/g, '\\f')
+        .replace(/\x0b(?=(?:ec|dash|dots|arepsilon|arphi)\b)/g, '\\v')
+        .replace(/\x08(?=(?:eta|ar|ig|inom|ot|ullet)\b)/g, '\\b')
+        .replace(/\x07(?=(?:lpha|pprox|leph|ngle)\b)/g, '\\a')
+        .replace(/[\r\n](?=(?:angle|ightarrow)\b)/g, '\\r');
+}
+
+function tokenizeMathText(rawText) {
+    if (!rawText || (rawText.indexOf('$') === -1 && rawText.indexOf('\\(') === -1 && rawText.indexOf('\\[') === -1)) {
+        return null;
+    }
+
+    const txt = rawText.indexOf('$') !== -1 ? recoverEscapedLatex(rawText) : rawText;
+    const tokens = [];
+    let buf = '';
+    let hasMath = false;
+    let i = 0;
+    const n = txt.length;
+
+    const flush = () => {
+        if (buf) {
+            tokens.push({ type: 'text', value: buf });
+            buf = '';
+        }
+    };
+
+    while (i < n) {
+        const ch = txt[i];
+
+        // Escaped literal dollar sign \$
+        if (ch === '\\' && i + 1 < n && txt[i + 1] === '$') {
+            buf += '$';
+            i += 2;
+            continue;
+        }
+
+        // Display math: \[ ... \]
+        if (ch === '\\' && i + 1 < n && txt[i + 1] === '[') {
+            const end = txt.indexOf('\\]', i + 2);
+            if (end !== -1) {
+                flush();
+                tokens.push({ type: 'display', value: txt.slice(i + 2, end) });
+                hasMath = true;
+                i = end + 2;
+                continue;
+            }
+        }
+
+        // Inline math: \( ... \)
+        if (ch === '\\' && i + 1 < n && txt[i + 1] === '(') {
+            const end = txt.indexOf('\\)', i + 2);
+            if (end !== -1) {
+                flush();
+                tokens.push({ type: 'inline', value: txt.slice(i + 2, end) });
+                hasMath = true;
+                i = end + 2;
+                continue;
+            }
+        }
+
+        // Display math: $$ ... $$
+        if (ch === '$' && i + 1 < n && txt[i + 1] === '$') {
+            const end = txt.indexOf('$$', i + 2);
+            if (end !== -1 && end > i + 2) {
+                flush();
+                tokens.push({ type: 'display', value: txt.slice(i + 2, end) });
+                hasMath = true;
+                i = end + 2;
+                continue;
+            }
+        }
+
+        // Currency-safe inline math: $ ... $
+        if (ch === '$' && i + 1 < n && !/\s/.test(txt[i + 1]) && txt[i + 1] !== '$') {
+            let j = i + 1;
+            let found = -1;
+            while (j < n && txt[j] !== '\n') {
+                if (txt[j] === '\\' && j + 1 < n) {
+                    j += 2;
+                    continue;
+                }
+                if (txt[j] === '$') {
+                    const prevCh = txt[j - 1];
+                    const nextCh = j + 1 < n ? txt[j + 1] : '';
+                    if (!/\s/.test(prevCh) && nextCh !== '$' && !/\d/.test(nextCh)) {
+                        found = j;
+                    }
+                    break;
+                }
+                j++;
+            }
+            if (found !== -1 && found > i + 1) {
+                flush();
+                tokens.push({ type: 'inline', value: txt.slice(i + 1, found) });
+                hasMath = true;
+                i = found + 1;
+                continue;
+            }
+        }
+
+        buf += ch;
+        i++;
+    }
+
+    if (!hasMath) return null;
+    flush();
+    return tokens;
+}
+
+function renderLessonMath() {
+    if (typeof window.katex === 'undefined') return;
+    const root = document.querySelector('.lesson-textbook-content');
+    if (!root) return;
+
+    const SKIP_TAGS = new Set(['SCRIPT', 'NOSCRIPT', 'STYLE', 'TEXTAREA', 'PRE', 'CODE', 'OPTION', 'SVG', 'MATH']);
+    const textNodes = [];
+
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+            const val = node.nodeValue;
+            if (!val || (val.indexOf('$') === -1 && val.indexOf('\\(') === -1 && val.indexOf('\\[') === -1)) {
+                return NodeFilter.FILTER_REJECT;
+            }
+            let el = node.parentElement;
+            while (el && el !== root) {
+                if (SKIP_TAGS.has(el.tagName)) return NodeFilter.FILTER_REJECT;
+                if (el.classList && (el.classList.contains('code-sandbox') || el.classList.contains('CodeMirror') || el.classList.contains('katex'))) {
+                    return NodeFilter.FILTER_REJECT;
+                }
+                el = el.parentElement;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+        }
+    });
+
+    let currentNode;
+    while ((currentNode = walker.nextNode())) {
+        textNodes.push(currentNode);
+    }
+
+    textNodes.forEach(textNode => {
+        const tokens = tokenizeMathText(textNode.nodeValue);
+        if (!tokens) return;
+
+        const frag = document.createDocumentFragment();
+        tokens.forEach(tok => {
+            if (tok.type === 'text') {
+                frag.appendChild(document.createTextNode(tok.value));
+            } else {
+                const span = document.createElement('span');
+                try {
+                    window.katex.render(tok.value.trim(), span, {
+                        displayMode: tok.type === 'display',
+                        throwOnError: false,
+                        strict: false,
+                        trust: false
+                    });
+                } catch (e) {
+                    span.textContent = tok.type === 'display' ? `$$${tok.value}$$` : `$${tok.value}$`;
+                }
+                frag.appendChild(span);
+            }
+        });
+
+        if (textNode.parentNode) {
+            textNode.parentNode.replaceChild(frag, textNode);
+        }
     });
 }
 </script>
