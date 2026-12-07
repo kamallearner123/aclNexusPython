@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 445" width="880" height="445" role="img" aria-label="Anatomy of an ARM Cortex-M Stack Frame">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111c33"/>
+    </linearGradient>
+    <linearGradient id="hdrGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#13203b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <marker id="arr-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fb7185"/>
+    </marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a78bfa"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#94a3b8"/>
+    </marker>
+    <pattern id="padHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#2a1220"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#be123c" stroke-width="2" opacity="0.55"/>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="880" height="445" rx="14" fill="url(#bgGrad)" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="0" y="0" width="880" height="58" rx="14" fill="url(#hdrGrad)"/>
+  <rect x="0" y="44" width="880" height="14" fill="url(#hdrGrad)"/>
+  <line x1="0" y1="58" x2="880" y2="58" stroke="#1e293b" stroke-width="1.2"/>
+  <circle cx="24" cy="29" r="5" fill="#a78bfa"/>
+  <text x="40" y="27" fill="#f8fafc" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="15.5" font-weight="800">Anatomy of an ARM Cortex-M Stack Frame</text>
+  <text x="40" y="45" fill="#94a3b8" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500">Full-descending stack layout complying with the ARM Architecture Procedure Call Standard (AAPCS).</text>
+  <text x="290" y="84" fill="#38bdf8" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="800" text-anchor="middle">HIGH MEMORY ADDRESS</text>
+  <rect x="44" y="94" width="492" height="42" rx="6" fill="#131c31" stroke="#475569" stroke-width="1.4"/>
+  <text x="58" y="112" fill="#f8fafc" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="12.2" font-weight="700">Caller&#x27;s Stack Frame</text>
+  <text x="58" y="128" fill="#94a3b8" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="10.6">Previous function context</text>
+  <line x1="598" y1="136" x2="542" y2="136" stroke="#fbbf24" stroke-width="2" marker-end="url(#arr-amber)"/>
+  <rect x="602" y="122" width="236" height="28" rx="8" fill="#1e293b" stroke="#fbbf24" stroke-width="1.2"/>
+  <text x="720" y="140" fill="#fde68a" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" text-anchor="middle">SP at function entry</text>
+  <rect x="44" y="140" width="492" height="42" rx="6" fill="#12213b" stroke="#60a5fa" stroke-width="1.4"/>
+  <text x="58" y="158" fill="#f8fafc" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="12.2" font-weight="700">Pushed Arguments 5, 6, ...</text>
+  <text x="58" y="174" fill="#94a3b8" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="10.6">Overflow arguments beyond R0–R3</text>
+  <rect x="44" y="186" width="492" height="42" rx="6" fill="#1f193b" stroke="#a78bfa" stroke-width="1.4"/>
+  <text x="58" y="204" fill="#f8fafc" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="12.2" font-weight="700">Return Address (Saved LR)</text>
+  <text x="58" y="220" fill="#94a3b8" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="10.6">Link Register to resume caller</text>
+  <rect x="44" y="232" width="492" height="42" rx="6" fill="#11223b" stroke="#38bdf8" stroke-width="1.4"/>
+  <text x="58" y="250" fill="#f8fafc" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="12.2" font-weight="700">Saved Callee Registers (R4 – R11)</text>
+  <text x="58" y="266" fill="#94a3b8" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="10.6">Preserved across function calls (AAPCS)</text>
+  <rect x="44" y="278" width="492" height="42" rx="6" fill="#11223b" stroke="#38bdf8" stroke-width="1.4"/>
+  <text x="58" y="296" fill="#f8fafc" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="12.2" font-weight="700">Saved Frame Pointer (R7)</text>
+  <text x="58" y="312" fill="#94a3b8" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="10.6">Thumb-mode stack frame base</text>
+  <rect x="44" y="324" width="492" height="42" rx="6" fill="#0f2622" stroke="#34d399" stroke-width="1.4"/>
+  <text x="58" y="342" fill="#f8fafc" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="12.2" font-weight="700">Local Variables &amp; Temporary Arrays</text>
+  <text x="58" y="358" fill="#94a3b8" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="10.6">Automatic storage duration variables</text>
+  <rect x="44" y="370" width="492" height="42" rx="6" fill="#271f0e" stroke="#fbbf24" stroke-width="1.4"/>
+  <text x="58" y="388" fill="#f8fafc" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="12.2" font-weight="700">8-Byte Alignment Padding</text>
+  <text x="58" y="404" fill="#94a3b8" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="10.6">Mandated by ARM AAPCS ABI</text>
+  <line x1="598" y1="412" x2="542" y2="412" stroke="#fbbf24" stroke-width="2" marker-end="url(#arr-amber)"/>
+  <rect x="602" y="398" width="236" height="28" rx="8" fill="#1e293b" stroke="#fbbf24" stroke-width="1.2"/>
+  <text x="720" y="416" fill="#fde68a" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" text-anchor="middle">SP during function body</text>
+  <line x1="715" y1="185" x2="715" y2="345" stroke="#34d399" stroke-width="2.5" marker-end="url(#arr-emerald)"/>
+  <text x="730" y="260" fill="#6ee7b7" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="12" font-weight="700">Stack Grows</text>
+  <text x="730" y="278" fill="#94a3b8" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11">Downward toward</text>
+  <text x="730" y="294" fill="#94a3b8" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11">Heap / BSS</text>
+  <text x="290" y="432" fill="#fb7185" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="800" text-anchor="middle">LOW MEMORY ADDRESS</text>
+</svg>

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" width="880" height="440" role="img" aria-label="Static Analysis Pipeline Architecture">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111c33"/>
+    </linearGradient>
+    <linearGradient id="hdrGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#13203b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <marker id="arr-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fb7185"/>
+    </marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a78bfa"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#94a3b8"/>
+    </marker>
+    <pattern id="padHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#2a1220"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#be123c" stroke-width="2" opacity="0.55"/>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="880" height="440" rx="14" fill="url(#bgGrad)" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="0" y="0" width="880" height="58" rx="14" fill="url(#hdrGrad)"/>
+  <rect x="0" y="44" width="880" height="14" fill="url(#hdrGrad)"/>
+  <line x1="0" y1="58" x2="880" y2="58" stroke="#1e293b" stroke-width="1.2"/>
+  <circle cx="24" cy="29" r="5" fill="#a78bfa"/>
+  <text x="40" y="27" fill="#f8fafc" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="15.5" font-weight="800">Static Analysis Pipeline Architecture</text>
+  <text x="40" y="45" fill="#94a3b8" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500">How Cppcheck and Clang-Tidy transform C source code into ASTs, CFGs, and symbolic proofs without executing binaries.</text>
+  <rect x="42" y="82" width="210" height="56" rx="10" fill="#11223b" stroke="#38bdf8" stroke-width="1.6"/>
+  <text x="147.0" y="107.0" fill="#f8fafc" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">C Source Code (.c)</text>
+  <text x="147.0" y="124.0" fill="#94a3b8" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="10.8" text-anchor="middle">Translation units &amp; headers</text>
+  <rect x="334" y="82" width="210" height="56" rx="10" fill="#12233e" stroke="#60a5fa" stroke-width="1.6"/>
+  <text x="439.0" y="107.0" fill="#f8fafc" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">Lexer &amp; Parser</text>
+  <text x="439.0" y="124.0" fill="#94a3b8" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="10.8" text-anchor="middle">Tokenization &amp; grammar</text>
+  <rect x="626" y="82" width="212" height="56" rx="10" fill="#1e1938" stroke="#a78bfa" stroke-width="1.6"/>
+  <text x="732.0" y="107.0" fill="#f8fafc" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">Abstract Syntax Tree</text>
+  <text x="732.0" y="124.0" fill="#94a3b8" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="10.8" text-anchor="middle">Typed AST representation</text>
+  <line x1="252" y1="110" x2="330" y2="110" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr-sky)"/>
+  <line x1="544" y1="110" x2="622" y2="110" stroke="#a78bfa" stroke-width="2" marker-end="url(#arr-violet)"/>
+  <path d="M 732 138 L 732 162 L 440 162 L 440 180" fill="none" stroke="#a78bfa" stroke-width="2" marker-end="url(#arr-violet)"/>
+  <text x="586" y="156" fill="#cbd5e1" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" text-anchor="middle">Semantic Analysis</text>
+  <rect x="275" y="184" width="330" height="52" rx="10" fill="#11223b" stroke="#38bdf8" stroke-width="1.6"/>
+  <text x="440.0" y="207.0" fill="#f8fafc" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">Control Flow Graph (CFG)</text>
+  <text x="440.0" y="224.0" fill="#94a3b8" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="10.8" text-anchor="middle">Basic blocks &amp; branch transitions</text>
+  <path d="M 350 236 L 350 256 L 230 256 L 230 272" fill="none" stroke="#34d399" stroke-width="2" marker-end="url(#arr-emerald)"/>
+  <path d="M 530 236 L 530 256 L 650 256 L 650 272" fill="none" stroke="#fbbf24" stroke-width="2" marker-end="url(#arr-amber)"/>
+  <rect x="42" y="276" width="376" height="76" rx="10" fill="#0f2622" stroke="#34d399" stroke-width="1.6"/>
+  <text x="56" y="298" fill="#6ee7b7" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">Data Flow &amp; Taint Analysis</text>
+  <text x="56" y="317" fill="#cbd5e1" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.2">• Tracks uninitialized variables &amp; dead code</text>
+  <text x="56" y="334" fill="#cbd5e1" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.2">• Traces NULL pointer &amp; tainted input propagation</text>
+  <rect x="462" y="276" width="376" height="76" rx="10" fill="#271f0e" stroke="#fbbf24" stroke-width="1.6"/>
+  <text x="476" y="298" fill="#fde68a" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">Symbolic Execution Engine</text>
+  <text x="476" y="317" fill="#cbd5e1" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.2">• Evaluates feasibility of branch paths algebraically</text>
+  <text x="476" y="334" fill="#cbd5e1" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.2">• Proves divide-by-zero &amp; out-of-bounds defects</text>
+  <path d="M 230 352 L 230 370 L 440 370 L 440 382" fill="none" stroke="#fb7185" stroke-width="2" marker-end="url(#arr-rose)"/>
+  <path d="M 650 352 L 650 370 L 440 370 L 440 382" fill="none" stroke="#fb7185" stroke-width="2"/>
+  <rect x="210" y="384" width="460" height="42" rx="10" fill="#2a1220" stroke="#fb7185" stroke-width="1.6"/>
+  <text x="440.0" y="409.5" fill="#fda4af" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">Defect &amp; MISRA / CERT Violation Reports</text>
+</svg>

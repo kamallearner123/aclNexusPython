@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 385" width="900" height="385" role="img" aria-label="Non-Blocking Embedded CLI Shell Architecture">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111c33"/>
+    </linearGradient>
+    <linearGradient id="hdrGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#13203b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <marker id="arr-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fb7185"/>
+    </marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a78bfa"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#94a3b8"/>
+    </marker>
+    <pattern id="padHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#2a1220"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#be123c" stroke-width="2" opacity="0.55"/>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="900" height="385" rx="14" fill="url(#bgGrad)" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="0" y="0" width="900" height="58" rx="14" fill="url(#hdrGrad)"/>
+  <rect x="0" y="44" width="900" height="14" fill="url(#hdrGrad)"/>
+  <line x1="0" y1="58" x2="900" y2="58" stroke="#1e293b" stroke-width="1.2"/>
+  <circle cx="24" cy="29" r="5" fill="#38bdf8"/>
+  <text x="40" y="27" fill="#f8fafc" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="15.5" font-weight="800">Non-Blocking Embedded CLI Shell Architecture</text>
+  <text x="40" y="45" fill="#94a3b8" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500">Character-by-character VT100 escape parser with tab completion, history recall, and zero-malloc command dispatch.</text>
+  <rect x="28" y="166" width="154" height="64" rx="10" fill="#11223b" stroke="#38bdf8" stroke-width="1.6"/>
+  <text x="105.0" y="195.0" fill="#f8fafc" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">UART RX Stream</text>
+  <text x="105.0" y="212.0" fill="#94a3b8" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="10.8" text-anchor="middle">Async byte input</text>
+  <line x1="182" y1="198" x2="218" y2="198" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr-sky)"/>
+  <rect x="222" y="160" width="186" height="76" rx="10" fill="#1e1938" stroke="#a78bfa" stroke-width="1.6"/>
+  <text x="315.0" y="195.0" fill="#f8fafc" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">Non-Blocking</text>
+  <text x="315.0" y="212.0" fill="#94a3b8" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="10.8" text-anchor="middle">Char Ingestion FSM</text>
+  <path d="M 408 198 L 434 198 L 434 106 L 460 106" fill="none" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arr-sky)"/>
+  <rect x="464" y="82" width="186" height="48" rx="10" fill="#111d34" stroke="#94a3b8" stroke-width="1.6"/>
+  <text x="557.0" y="110.5" fill="#94a3b8" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" text-anchor="middle">Backspace (0x08 / 0x7F)</text>
+  <line x1="650" y1="106" x2="684" y2="106" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arr-emerald)"/>
+  <rect x="688" y="82" width="184" height="48" rx="10" fill="#0f2027" stroke="#94a3b8" stroke-width="1.6"/>
+  <text x="780.0" y="110.5" fill="#f8fafc" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">Erasure &amp; Cursor Left</text>
+  <path d="M 408 198 L 434 198 L 434 174 L 460 174" fill="none" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arr-sky)"/>
+  <rect x="464" y="150" width="186" height="48" rx="10" fill="#111d34" stroke="#38bdf8" stroke-width="1.6"/>
+  <text x="557.0" y="178.5" fill="#38bdf8" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" text-anchor="middle">Tab Key (0x09)</text>
+  <line x1="650" y1="174" x2="684" y2="174" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arr-emerald)"/>
+  <rect x="688" y="150" width="184" height="48" rx="10" fill="#0f2027" stroke="#38bdf8" stroke-width="1.6"/>
+  <text x="780.0" y="178.5" fill="#f8fafc" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">Auto-Complete Matcher</text>
+  <path d="M 408 198 L 434 198 L 434 242 L 460 242" fill="none" stroke="#fbbf24" stroke-width="1.8" marker-end="url(#arr-sky)"/>
+  <rect x="464" y="218" width="186" height="48" rx="10" fill="#111d34" stroke="#fbbf24" stroke-width="1.6"/>
+  <text x="557.0" y="246.5" fill="#fbbf24" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" text-anchor="middle">Arrow Keys (ESC [ A/B)</text>
+  <line x1="650" y1="242" x2="684" y2="242" stroke="#fbbf24" stroke-width="1.8" marker-end="url(#arr-emerald)"/>
+  <rect x="688" y="218" width="184" height="48" rx="10" fill="#0f2027" stroke="#fbbf24" stroke-width="1.6"/>
+  <text x="780.0" y="246.5" fill="#f8fafc" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">Command History Recall</text>
+  <path d="M 408 198 L 434 198 L 434 310 L 460 310" fill="none" stroke="#34d399" stroke-width="1.8" marker-end="url(#arr-sky)"/>
+  <rect x="464" y="286" width="186" height="48" rx="10" fill="#111d34" stroke="#34d399" stroke-width="1.6"/>
+  <text x="557.0" y="314.5" fill="#34d399" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" text-anchor="middle">Enter (\r or \n)</text>
+  <line x1="650" y1="310" x2="684" y2="310" stroke="#34d399" stroke-width="1.8" marker-end="url(#arr-emerald)"/>
+  <rect x="688" y="286" width="184" height="48" rx="10" fill="#0f2027" stroke="#34d399" stroke-width="1.6"/>
+  <text x="780.0" y="314.5" fill="#f8fafc" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">Tokenizer &amp; Command Table</text>
+  <line x1="780" y1="334" x2="780" y2="348" stroke="#34d399" stroke-width="2"/>
+  <rect x="464" y="346" width="408" height="28" rx="8" fill="#0f2622" stroke="#34d399"/>
+  <text x="668" y="364" fill="#6ee7b7" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="middle">Dispatches Handler → e.g. cmd_peek(argc, argv)</text>
+</svg>

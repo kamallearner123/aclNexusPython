@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 490" width="920" height="490" role="img" aria-label="The Embedded V-Model: Specification to Validation">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111c33"/>
+    </linearGradient>
+    <linearGradient id="hdrGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#13203b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <marker id="arr-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fb7185"/>
+    </marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a78bfa"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#94a3b8"/>
+    </marker>
+    <pattern id="padHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#2a1220"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#be123c" stroke-width="2" opacity="0.55"/>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="920" height="490" rx="14" fill="url(#bgGrad)" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="0" y="0" width="920" height="58" rx="14" fill="url(#hdrGrad)"/>
+  <rect x="0" y="44" width="920" height="14" fill="url(#hdrGrad)"/>
+  <line x1="0" y1="58" x2="920" y2="58" stroke="#1e293b" stroke-width="1.2"/>
+  <circle cx="24" cy="29" r="5" fill="#38bdf8"/>
+  <text x="40" y="27" fill="#f8fafc" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="15.5" font-weight="800">The Embedded V-Model: Specification to Validation</text>
+  <text x="40" y="45" fill="#94a3b8" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500">Every design phase on the left maps directly to a corresponding verification phase on the right.</text>
+  <text x="155" y="84" fill="#38bdf8" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="800" letter-spacing="1" text-anchor="middle">LEFT ARM: SPECIFICATION &amp; DESIGN</text>
+  <text x="765" y="84" fill="#34d399" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="800" letter-spacing="1" text-anchor="middle">RIGHT ARM: VERIFICATION &amp; VALIDATION</text>
+  <line x1="149.0" y1="176" x2="175.0" y2="194" stroke="#60a5fa" stroke-width="2" marker-end="url(#arr-sky)"/>
+  <line x1="745.0" y1="194" x2="771.0" y2="176" stroke="#34d399" stroke-width="2" marker-end="url(#arr-emerald)"/>
+  <line x1="175.0" y1="270" x2="201.0" y2="288" stroke="#60a5fa" stroke-width="2" marker-end="url(#arr-sky)"/>
+  <line x1="719.0" y1="288" x2="745.0" y2="270" stroke="#34d399" stroke-width="2" marker-end="url(#arr-emerald)"/>
+  <line x1="201.0" y1="364" x2="227.0" y2="382" stroke="#60a5fa" stroke-width="2" marker-end="url(#arr-sky)"/>
+  <line x1="693.0" y1="382" x2="719.0" y2="364" stroke="#34d399" stroke-width="2" marker-end="url(#arr-emerald)"/>
+  <rect x="24" y="100" width="250" height="76" rx="10" fill="#111c32" stroke="#38bdf8" stroke-width="1.6"/>
+  <text x="38" y="122" fill="#f8fafc" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">1. System Requirements</text>
+  <text x="38" y="141" fill="#cbd5e1" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.2">• Functional Scope (PRD/SRS)</text>
+  <text x="38" y="158" fill="#cbd5e1" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.2">• Real-Time Latency &lt; 10 µs</text>
+  <rect x="646" y="100" width="250" height="76" rx="10" fill="#0f2229" stroke="#10b981" stroke-width="1.6"/>
+  <text x="660" y="122" fill="#f8fafc" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">7. Acceptance &amp; Field Trials</text>
+  <text x="660" y="141" fill="#cbd5e1" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.2">• Vehicle Fleet Validation</text>
+  <text x="660" y="158" fill="#cbd5e1" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.2">• Environmental &amp; EMC Testing</text>
+  <line x1="280" y1="138.0" x2="640" y2="138.0" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="5,4" marker-start="url(#arr-amber)" marker-end="url(#arr-amber)"/>
+  <rect x="386.0" y="126.0" width="148" height="22" rx="11" fill="#0b1120" stroke="#fbbf24" stroke-opacity="0.45"/>
+  <text x="460.0" y="141.0" fill="#fde68a" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="10.2" font-weight="700" text-anchor="middle">Bidirectional Traceability</text>
+  <rect x="50" y="194" width="250" height="76" rx="10" fill="#111c32" stroke="#60a5fa" stroke-width="1.6"/>
+  <text x="64" y="216" fill="#f8fafc" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">2. System Architecture</text>
+  <text x="64" y="235" fill="#cbd5e1" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.2">• HW/SW Partitioning</text>
+  <text x="64" y="252" fill="#cbd5e1" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.2">• MCU &amp; Peripheral Allocation</text>
+  <rect x="620" y="194" width="250" height="76" rx="10" fill="#0f2229" stroke="#34d399" stroke-width="1.6"/>
+  <text x="634" y="216" fill="#f8fafc" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">6. System &amp; HIL Integration</text>
+  <text x="634" y="235" fill="#cbd5e1" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.2">• Hardware-in-the-Loop Bench</text>
+  <text x="634" y="252" fill="#cbd5e1" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.2">• Logic Analyzer Bus Tracing</text>
+  <line x1="306" y1="232.0" x2="614" y2="232.0" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="5,4" marker-start="url(#arr-amber)" marker-end="url(#arr-amber)"/>
+  <rect x="386.0" y="220.0" width="148" height="22" rx="11" fill="#0b1120" stroke="#fbbf24" stroke-opacity="0.45"/>
+  <text x="460.0" y="235.0" fill="#fde68a" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="10.2" font-weight="700" text-anchor="middle">System Verification</text>
+  <rect x="76" y="288" width="250" height="76" rx="10" fill="#111c32" stroke="#818cf8" stroke-width="1.6"/>
+  <text x="90" y="310" fill="#f8fafc" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">3. Detailed Module Design</text>
+  <text x="90" y="329" fill="#cbd5e1" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.2">• State Machine Diagrams</text>
+  <text x="90" y="346" fill="#cbd5e1" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.2">• Header API Contracts (inc/*.h)</text>
+  <rect x="594" y="288" width="250" height="76" rx="10" fill="#0f2229" stroke="#2dd4bf" stroke-width="1.6"/>
+  <text x="608" y="310" fill="#f8fafc" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">5. Integration &amp; Driver Testing</text>
+  <text x="608" y="329" fill="#cbd5e1" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.2">• Protocol Stack Verification</text>
+  <text x="608" y="346" fill="#cbd5e1" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.2">• Multi-Task Concurrency Checks</text>
+  <line x1="332" y1="326.0" x2="588" y2="326.0" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="5,4" marker-start="url(#arr-amber)" marker-end="url(#arr-amber)"/>
+  <rect x="386.0" y="314.0" width="148" height="22" rx="11" fill="#0b1120" stroke="#fbbf24" stroke-opacity="0.45"/>
+  <text x="460.0" y="329.0" fill="#fde68a" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="10.2" font-weight="700" text-anchor="middle">Subsystem Verification</text>
+  <rect x="102" y="382" width="250" height="76" rx="10" fill="#111c32" stroke="#a78bfa" stroke-width="1.6"/>
+  <text x="116" y="404" fill="#f8fafc" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">4. Defensive C Coding</text>
+  <text x="116" y="423" fill="#cbd5e1" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.2">• MISRA C:2012 &amp; Zero Warnings</text>
+  <text x="116" y="440" fill="#cbd5e1" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.2">• Deterministic Memory</text>
+  <rect x="568" y="382" width="250" height="76" rx="10" fill="#0f2229" stroke="#38bdf8" stroke-width="1.6"/>
+  <text x="582" y="404" fill="#f8fafc" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">4b. Unit Testing &amp; Static Analysis</text>
+  <text x="582" y="423" fill="#cbd5e1" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.2">• Unity/CMock &amp; 100% MC/DC</text>
+  <text x="582" y="440" fill="#cbd5e1" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.2">• Clang-Tidy Static Checks</text>
+  <line x1="358" y1="420.0" x2="562" y2="420.0" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="5,4" marker-start="url(#arr-amber)" marker-end="url(#arr-amber)"/>
+  <rect x="386.0" y="408.0" width="148" height="22" rx="11" fill="#0b1120" stroke="#fbbf24" stroke-opacity="0.45"/>
+  <text x="460.0" y="423.0" fill="#fde68a" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="10.2" font-weight="700" text-anchor="middle">Component Verification</text>
+</svg>

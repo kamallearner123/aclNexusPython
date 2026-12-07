@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 385" width="880" height="385" role="img" aria-label="The Structural Code Coverage Hierarchy">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111c33"/>
+    </linearGradient>
+    <linearGradient id="hdrGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#13203b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <marker id="arr-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fb7185"/>
+    </marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a78bfa"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#94a3b8"/>
+    </marker>
+    <pattern id="padHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#2a1220"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#be123c" stroke-width="2" opacity="0.55"/>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="880" height="385" rx="14" fill="url(#bgGrad)" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="0" y="0" width="880" height="58" rx="14" fill="url(#hdrGrad)"/>
+  <rect x="0" y="44" width="880" height="14" fill="url(#hdrGrad)"/>
+  <line x1="0" y1="58" x2="880" y2="58" stroke="#1e293b" stroke-width="1.2"/>
+  <circle cx="24" cy="29" r="5" fill="#34d399"/>
+  <text x="40" y="27" fill="#f8fafc" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="15.5" font-weight="800">The Structural Code Coverage Hierarchy</text>
+  <text x="40" y="45" fill="#94a3b8" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500">Increasingly rigorous verification metrics from basic line execution up to safety-critical MC/DC.</text>
+  <rect x="60" y="80" width="760" height="74" rx="10" fill="#112038" stroke="#38bdf8" stroke-width="1.6"/>
+  <rect x="738" y="88" width="72" height="20" rx="10" fill="#38bdf8" fill-opacity="0.18" stroke="#38bdf8" stroke-width="1"/>
+  <text x="774.0" y="101.5" fill="#38bdf8" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" text-anchor="middle">BASELINE</text>
+  <text x="74" y="102" fill="#f8fafc" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">Level 1: Statement (Line) Coverage</text>
+  <text x="74" y="121" fill="#cbd5e1" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.2">Did every executable C statement execute at least once during the test suite?</text>
+  <text x="74" y="138" fill="#cbd5e1" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.2">Basic baseline metric — misses untaken implicit else paths and compound boolean short-circuits.</text>
+  <line x1="440" y1="154" x2="440" y2="180" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arr-sky)"/>
+  <rect x="60" y="184" width="760" height="74" rx="10" fill="#251d0e" stroke="#fbbf24" stroke-width="1.6"/>
+  <rect x="738" y="192" width="72" height="20" rx="10" fill="#fbbf24" fill-opacity="0.18" stroke="#fbbf24" stroke-width="1"/>
+  <text x="774.0" y="205.5" fill="#fbbf24" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" text-anchor="middle">STANDARD</text>
+  <text x="74" y="206" fill="#f8fafc" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">Level 2: Branch (Decision) Coverage</text>
+  <text x="74" y="225" fill="#cbd5e1" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.2">Did every conditional branch (if/else, switch case, loop guard) evaluate to BOTH TRUE and FALSE?</text>
+  <text x="74" y="242" fill="#cbd5e1" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.2">Catches missing error-handling paths and untested default cases.</text>
+  <line x1="440" y1="258" x2="440" y2="284" stroke="#fbbf24" stroke-width="2.2" marker-end="url(#arr-amber)"/>
+  <rect x="60" y="288" width="760" height="78" rx="10" fill="#0e251f" stroke="#34d399" stroke-width="1.6"/>
+  <rect x="682" y="296" width="128" height="20" rx="10" fill="#34d399" fill-opacity="0.18" stroke="#34d399" stroke-width="1"/>
+  <text x="746.0" y="309.5" fill="#34d399" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" text-anchor="middle">ASIL-D / DO-178C</text>
+  <text x="74" y="310" fill="#f8fafc" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">Level 3: MC/DC (Modified Condition / Decision Coverage)</text>
+  <text x="74" y="329" fill="#cbd5e1" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.2">For compound boolean expressions (e.g. if (A &amp;&amp; (B || C))), each atomic condition must be shown</text>
+  <text x="74" y="346" fill="#cbd5e1" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.2">to INDEPENDENTLY flip the overall decision outcome while all other conditions remain fixed.</text>
+</svg>

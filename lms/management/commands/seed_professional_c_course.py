@@ -17,6 +17,7 @@ from lms.models import (
 
 DEFAULT_SOURCE_DIR = "/Users/kamalmukiri/Documents/1.Git/codeSide/acl_codeside/private_books/c_programming_professional"
 DEFAULT_JSON_PATH = Path(__file__).resolve().parents[2] / "fixtures" / "professional_c_programming.json"
+DIAGRAMS_MANIFEST_PATH = Path(__file__).resolve().parents[2] / "fixtures" / "professional_c_diagrams.json"
 
 COURSE_METADATA = {
     "code": "PRO-C-2026",
@@ -332,8 +333,56 @@ def _normalize_code_and_diagrams(article):
             pre["data-no-sandbox"] = "true"
 
 
-def parse_chapter_html(file_path: str) -> tuple[str, int]:
-    """Parse a chapter HTML file into clean LMS lesson HTML and return (html, mcq_count)."""
+def _replace_ascii_diagrams_with_figures(soup, article, lesson_order: int, diagram_entries: list) -> int:
+    """Replace ASCII-art diagram blocks with vector SVG <figure> + <img> + <figcaption> elements."""
+    replaced = 0
+    for entry in diagram_entries:
+        match_text = entry["match_text"]
+        target_pre = None
+        for pre in article.find_all("pre"):
+            if match_text in pre.get_text():
+                target_pre = pre
+                break
+        if not target_pre:
+            continue
+
+        figure = soup.new_tag("figure", attrs={"class": "lesson-diagram-figure"})
+        img = soup.new_tag(
+            "img",
+            attrs={
+                "src": entry["image"],
+                "alt": entry["title"],
+                "loading": "lazy",
+            },
+        )
+        caption = soup.new_tag("figcaption", attrs={"class": "lesson-diagram-caption"})
+        strong = soup.new_tag("strong")
+        strong.string = f"Figure: {entry['title']}. "
+        caption.append(strong)
+        caption.append(entry["description"])
+        figure.append(img)
+        figure.append(caption)
+
+        parent = target_pre.parent
+        parent_classes = set(parent.get("class", [])) if parent else set()
+        if parent and (parent_classes & {"diagram-box", "diagram-container"}):
+            parent.replace_with(figure)
+        elif parent and parent.name == "div" and not parent_classes:
+            grandparent = parent.parent
+            gp_children = [c.name for c in grandparent.find_all(recursive=False)] if grandparent else []
+            if grandparent and grandparent.name == "div" and gp_children == ["div"]:
+                grandparent.replace_with(figure)
+            else:
+                parent.replace_with(figure)
+        else:
+            target_pre.replace_with(figure)
+        replaced += 1
+
+    return replaced
+
+
+def parse_chapter_html(file_path: str, lesson_order: int = 0, diagram_entries: list | None = None) -> tuple[str, int, int]:
+    """Parse a chapter HTML file into clean LMS lesson HTML and return (html, mcq_count, diagram_count)."""
     from bs4 import BeautifulSoup
 
     with open(file_path, "r", encoding="utf-8", errors="replace") as fp:
@@ -342,7 +391,7 @@ def parse_chapter_html(file_path: str) -> tuple[str, int]:
     soup = BeautifulSoup(raw_html, "html.parser")
     article = soup.find("article", class_="prose") or soup.find("article") or soup.find("main")
     if not article:
-        return raw_html, 0
+        return raw_html, 0, 0
 
     # Remove embedded book scripts/nav/noscript
     for bad in article.find_all(["script", "nav", "noscript"]):
@@ -359,7 +408,12 @@ def parse_chapter_html(file_path: str) -> tuple[str, int]:
     # Convert book quizzes to native LMS interactive MCQs
     mcq_count = _convert_quizzes_to_lms_mcqs(soup, article)
 
-    # Normalize code blocks & protect ASCII diagrams
+    # Replace ASCII-art diagrams with crisp vector SVG images + captions
+    diagram_count = 0
+    if diagram_entries:
+        diagram_count = _replace_ascii_diagrams_with_figures(soup, article, lesson_order, diagram_entries)
+
+    # Normalize code blocks & protect any remaining non-code preformatted blocks
     _normalize_code_and_diagrams(article)
 
     # Remove standalone .code-copy-btn buttons if any remain
@@ -380,7 +434,7 @@ def parse_chapter_html(file_path: str) -> tuple[str, int]:
         lesson_html,
     )
 
-    return lesson_html, mcq_count
+    return lesson_html, mcq_count, diagram_count
 
 
 def build_bundle_from_directory(source_dir: str) -> dict:
@@ -389,9 +443,16 @@ def build_bundle_from_directory(source_dir: str) -> dict:
     if not os.path.isdir(chapters_dir):
         raise FileNotFoundError(f"Chapters directory not found: {chapters_dir}")
 
+    diagrams_by_order = {}
+    if DIAGRAMS_MANIFEST_PATH.exists():
+        with open(DIAGRAMS_MANIFEST_PATH, "r", encoding="utf-8") as dfp:
+            for item in json.load(dfp):
+                diagrams_by_order.setdefault(item["order"], []).append(item)
+
     modules_payload = []
     global_order = 0
     total_mcqs = 0
+    total_diagrams = 0
 
     for mod_order, mod_title, mod_desc, chapter_items in MODULE_DEFINITIONS:
         lessons_payload = []
@@ -401,8 +462,13 @@ def build_bundle_from_directory(source_dir: str) -> dict:
             if not os.path.exists(file_path):
                 raise FileNotFoundError(f"Missing expected chapter file: {file_path}")
 
-            content_html, mcq_count = parse_chapter_html(file_path)
+            content_html, mcq_count, diag_count = parse_chapter_html(
+                file_path,
+                lesson_order=global_order,
+                diagram_entries=diagrams_by_order.get(global_order, []),
+            )
             total_mcqs += mcq_count
+            total_diagrams += diag_count
 
             lessons_payload.append(
                 {
@@ -413,6 +479,7 @@ def build_bundle_from_directory(source_dir: str) -> dict:
                     "duration_minutes": duration_mins,
                     "is_required": True,
                     "mcq_count": mcq_count,
+                    "diagram_count": diag_count,
                     "content": content_html,
                 }
             )
@@ -434,6 +501,7 @@ def build_bundle_from_directory(source_dir: str) -> dict:
             "modules_count": len(modules_payload),
             "lessons_count": global_order,
             "total_mcqs": total_mcqs,
+            "total_diagrams": total_diagrams,
         },
         "modules": modules_payload,
     }

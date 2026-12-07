@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 345" width="920" height="345" role="img" aria-label="Triple-Redundant Sensor Voting &amp; Fusion Pipeline (TMR)">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111c33"/>
+    </linearGradient>
+    <linearGradient id="hdrGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#13203b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <marker id="arr-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fb7185"/>
+    </marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a78bfa"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#94a3b8"/>
+    </marker>
+    <pattern id="padHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#2a1220"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#be123c" stroke-width="2" opacity="0.55"/>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="920" height="345" rx="14" fill="url(#bgGrad)" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="0" y="0" width="920" height="58" rx="14" fill="url(#hdrGrad)"/>
+  <rect x="0" y="44" width="920" height="14" fill="url(#hdrGrad)"/>
+  <line x1="0" y1="58" x2="920" y2="58" stroke="#1e293b" stroke-width="1.2"/>
+  <circle cx="24" cy="29" r="5" fill="#34d399"/>
+  <text x="40" y="27" fill="#f8fafc" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="15.5" font-weight="800">Triple-Redundant Sensor Voting &amp; Fusion Pipeline (TMR)</text>
+  <text x="40" y="45" fill="#94a3b8" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500">Fail-operational MISRA C architecture tolerating a single faulty accelerometer via plausibility checks and median voting.</text>
+  <rect x="28" y="86" width="162" height="48" rx="10" fill="#11223b" stroke="#38bdf8" stroke-width="1.6"/>
+  <text x="109.0" y="114.5" fill="#f8fafc" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" text-anchor="middle">Sensor A (SPI 1)</text>
+  <path d="M 190 110 L 222 110 L 222 176 L 248 176" fill="none" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arr-sky)"/>
+  <rect x="28" y="152" width="162" height="48" rx="10" fill="#11223b" stroke="#38bdf8" stroke-width="1.6"/>
+  <text x="109.0" y="180.5" fill="#f8fafc" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" text-anchor="middle">Sensor B (SPI 2)</text>
+  <path d="M 190 176 L 222 176 L 222 176 L 248 176" fill="none" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arr-sky)"/>
+  <rect x="28" y="218" width="162" height="48" rx="10" fill="#11223b" stroke="#38bdf8" stroke-width="1.6"/>
+  <text x="109.0" y="246.5" fill="#f8fafc" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" text-anchor="middle">Sensor C (I2C 1)</text>
+  <path d="M 190 242 L 222 242 L 222 176 L 248 176" fill="none" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arr-sky)"/>
+  <rect x="252" y="140" width="212" height="72" rx="10" fill="#271f0e" stroke="#fbbf24" stroke-width="1.6"/>
+  <text x="358.0" y="173.0" fill="#fde68a" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">Plausibility &amp; Delta Check</text>
+  <text x="358.0" y="190.0" fill="#94a3b8" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="10.8" text-anchor="middle">Detects spikes &gt; 3G</text>
+  <line x1="464" y1="176" x2="508" y2="176" stroke="#fbbf24" stroke-width="2" marker-end="url(#arr-amber)"/>
+  <rect x="512" y="140" width="206" height="72" rx="10" fill="#1e1938" stroke="#a78bfa" stroke-width="1.6"/>
+  <text x="615.0" y="173.0" fill="#ddd6fe" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">Median Voter Algorithm</text>
+  <text x="615.0" y="190.0" fill="#94a3b8" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="10.8" text-anchor="middle">Rejects single outlier sensor</text>
+  <line x1="718" y1="176" x2="758" y2="176" stroke="#34d399" stroke-width="2" marker-end="url(#arr-emerald)"/>
+  <rect x="762" y="140" width="134" height="72" rx="10" fill="#0f2622" stroke="#34d399" stroke-width="1.6"/>
+  <text x="829.0" y="173.0" fill="#6ee7b7" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">Fused Accel</text>
+  <text x="829.0" y="190.0" fill="#94a3b8" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="10.8" text-anchor="middle">Verified Output</text>
+  <line x1="358" y1="212" x2="358" y2="254" stroke="#fb7185" stroke-width="2" marker-end="url(#arr-rose)"/>
+  <rect x="252" y="258" width="212" height="54" rx="10" fill="#2a1220" stroke="#fb7185" stroke-width="1.6"/>
+  <text x="358.0" y="282.0" fill="#fda4af" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">Fault Counter A / B / C</text>
+  <text x="358.0" y="299.0" fill="#94a3b8" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="10.8" text-anchor="middle">Debounces transient glitches</text>
+  <line x1="615" y1="212" x2="615" y2="254" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr-sky)"/>
+  <rect x="512" y="258" width="206" height="54" rx="10" fill="#11223b" stroke="#38bdf8" stroke-width="1.6"/>
+  <text x="615.0" y="282.0" fill="#f8fafc" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">Health Status Flags</text>
+  <text x="615.0" y="299.0" fill="#94a3b8" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="10.8" text-anchor="middle">Bitmask of degraded channels</text>
+</svg>

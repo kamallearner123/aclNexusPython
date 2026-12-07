@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 355" width="900" height="355" role="img" aria-label="ISO C Struct Inheritance &amp; Memory Layout Guarantee (§6.7.2.1)">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111c33"/>
+    </linearGradient>
+    <linearGradient id="hdrGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#13203b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <marker id="arr-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fb7185"/>
+    </marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a78bfa"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#94a3b8"/>
+    </marker>
+    <pattern id="padHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#2a1220"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#be123c" stroke-width="2" opacity="0.55"/>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="900" height="355" rx="14" fill="url(#bgGrad)" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="0" y="0" width="900" height="58" rx="14" fill="url(#hdrGrad)"/>
+  <rect x="0" y="44" width="900" height="14" fill="url(#hdrGrad)"/>
+  <line x1="0" y1="58" x2="900" y2="58" stroke="#1e293b" stroke-width="1.2"/>
+  <circle cx="24" cy="29" r="5" fill="#34d399"/>
+  <text x="40" y="27" fill="#f8fafc" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="15.5" font-weight="800">ISO C Struct Inheritance &amp; Memory Layout Guarantee (§6.7.2.1)</text>
+  <text x="40" y="45" fill="#94a3b8" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500">Placing the base struct as the first member guarantees identical starting addresses for safe C polymorphism.</text>
+  <text x="210" y="86" fill="#38bdf8" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="800" text-anchor="middle">struct base_sensor (8 Bytes)</text>
+  <rect x="40" y="100" width="340" height="48" rx="10" fill="#11223b" stroke="#38bdf8" stroke-width="1.6"/>
+  <text x="210.0" y="128.5" fill="#f8fafc" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" text-anchor="middle">Offset 0x00: uint32_t sensor_id</text>
+  <rect x="40" y="152" width="340" height="48" rx="10" fill="#11223b" stroke="#38bdf8" stroke-width="1.6"/>
+  <text x="210.0" y="180.5" fill="#f8fafc" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" text-anchor="middle">Offset 0x04: uint32_t sample_rate_hz</text>
+  <text x="690" y="86" fill="#34d399" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="800" text-anchor="middle">struct derived_imu (16 Bytes)</text>
+  <rect x="514" y="96" width="352" height="108" rx="10" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5,4"/>
+  <rect x="520" y="100" width="340" height="48" rx="10" fill="#11223b" stroke="#38bdf8" stroke-width="1.6"/>
+  <text x="690.0" y="128.5" fill="#f8fafc" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" text-anchor="middle">Offset 0x00: base.sensor_id</text>
+  <rect x="520" y="152" width="340" height="48" rx="10" fill="#11223b" stroke="#38bdf8" stroke-width="1.6"/>
+  <text x="690.0" y="180.5" fill="#f8fafc" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" text-anchor="middle">Offset 0x04: base.sample_rate_hz</text>
+  <rect x="520" y="210" width="340" height="34" rx="10" fill="#0f2622" stroke="#34d399" stroke-width="1.6"/>
+  <text x="690.0" y="231.5" fill="#f8fafc" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" text-anchor="middle">Offset 0x08: int16_t accel_x</text>
+  <rect x="520" y="248" width="340" height="34" rx="10" fill="#0f2622" stroke="#34d399" stroke-width="1.6"/>
+  <text x="690.0" y="269.5" fill="#f8fafc" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" text-anchor="middle">Offset 0x0A: int16_t accel_y</text>
+  <rect x="520" y="286" width="340" height="34" rx="10" fill="#0f2622" stroke="#34d399" stroke-width="1.6"/>
+  <text x="690.0" y="307.5" fill="#f8fafc" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" text-anchor="middle">Offset 0x0C: int16_t accel_z  (+2B pad)</text>
+  <line x1="384" y1="124" x2="510" y2="124" stroke="#fbbf24" stroke-width="2.2" marker-start="url(#arr-amber)" marker-end="url(#arr-amber)"/>
+  <text x="447" y="114" fill="#fde68a" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="800" text-anchor="middle">SAME ADDR</text>
+  <rect x="40" y="224" width="434" height="96" rx="10" fill="#221c0e" stroke="#fbbf24" stroke-width="1.6"/>
+  <text x="54" y="246" fill="#fde68a" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">ISO C §6.7.2.1 Pointer Guarantee</text>
+  <text x="54" y="265" fill="#cbd5e1" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.2">struct derived_imu imu;</text>
+  <text x="54" y="282" fill="#cbd5e1" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.2">struct base_sensor *b = (struct base_sensor *)&amp;imu;</text>
+  <text x="54" y="299" fill="#cbd5e1" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.2">Zero padding before 1st member → strictly valid upcast!</text>
+</svg>

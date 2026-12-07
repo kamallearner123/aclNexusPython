@@ -842,3 +842,39 @@ body {
     overflow-x: auto;
     margin: 1.5rem 0;
 }
+
+.lesson-textbook-content .lesson-diagram-figure {
+    margin: 1.75rem 0;
+    padding: 0;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 6px 20px -4px rgba(15, 23, 42, 0.08);
+}
+
+.lesson-textbook-content .lesson-diagram-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: #0b1120;
+}
+
+.lesson-textbook-content .lesson-diagram-caption {
+    padding: 0.95rem 1.25rem;
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+    font-size: 0.86rem;
+    line-height: 1.6;
+    color: #334155;
+    text-align: left;
+}
+
+.lesson-textbook-content .lesson-diagram-caption strong {
+    color: #0f172a;
+    font-weight: 700;
+}

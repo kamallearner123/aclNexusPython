@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" width="880" height="340" role="img" aria-label="The Cost of a Branch Misprediction &amp; Pipeline Flush (ARM Cortex-M)">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111c33"/>
+    </linearGradient>
+    <linearGradient id="hdrGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#13203b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <marker id="arr-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fb7185"/>
+    </marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a78bfa"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#94a3b8"/>
+    </marker>
+    <pattern id="padHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#2a1220"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#be123c" stroke-width="2" opacity="0.55"/>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="880" height="340" rx="14" fill="url(#bgGrad)" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="0" y="0" width="880" height="58" rx="14" fill="url(#hdrGrad)"/>
+  <rect x="0" y="44" width="880" height="14" fill="url(#hdrGrad)"/>
+  <line x1="0" y1="58" x2="880" y2="58" stroke="#1e293b" stroke-width="1.2"/>
+  <circle cx="24" cy="29" r="5" fill="#fb7185"/>
+  <text x="40" y="27" fill="#f8fafc" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="15.5" font-weight="800">The Cost of a Branch Misprediction &amp; Pipeline Flush (ARM Cortex-M)</text>
+  <text x="40" y="45" fill="#94a3b8" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500">3-stage Fetch-Decode-Execute pipeline stalling when an unexpected branch redirects control flow.</text>
+  <rect x="36" y="92" width="230" height="74" rx="10" fill="#2a1320" stroke="#fb7185" stroke-width="1.6"/>
+  <text x="151.0" y="126.0" fill="#fda4af" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">Stage 1: FETCH</text>
+  <text x="151.0" y="143.0" fill="#cbd5e1" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="10.8" text-anchor="middle">Instruction N+1 (Speculative)</text>
+  <rect x="324" y="92" width="230" height="74" rx="10" fill="#2a1320" stroke="#fb7185" stroke-width="1.6"/>
+  <text x="439.0" y="126.0" fill="#fda4af" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">Stage 2: DECODE</text>
+  <text x="439.0" y="143.0" fill="#cbd5e1" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="10.8" text-anchor="middle">Instruction N+2 (Speculative)</text>
+  <rect x="612" y="92" width="232" height="74" rx="10" fill="#2a1f0e" stroke="#fbbf24" stroke-width="1.6"/>
+  <text x="728.0" y="126.0" fill="#fde68a" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">Stage 3: EXECUTE</text>
+  <text x="728.0" y="143.0" fill="#fbbf24" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="10.8" text-anchor="middle">Branch Misprediction Detected!</text>
+  <line x1="266" y1="129" x2="320" y2="129" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr-sky)"/>
+  <line x1="554" y1="129" x2="608" y2="129" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr-sky)"/>
+  <rect x="103" y="76" width="96" height="20" rx="10" fill="#e11d48"/>
+  <text x="151" y="89.5" fill="#fff" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="800" text-anchor="middle">DISCARDED</text>
+  <rect x="391" y="76" width="96" height="20" rx="10" fill="#e11d48"/>
+  <text x="439" y="89.5" fill="#fff" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="800" text-anchor="middle">DISCARDED</text>
+  <path d="M 728 166 L 728 196 L 440 196 L 440 214" fill="none" stroke="#fb7185" stroke-width="2.2" marker-end="url(#arr-rose)"/>
+  <rect x="120" y="218" width="640" height="94" rx="10" fill="#26101b" stroke="#fb7185" stroke-width="1.6"/>
+  <rect x="643" y="226" width="107" height="20" rx="10" fill="#fb7185" fill-opacity="0.18" stroke="#fb7185" stroke-width="1"/>
+  <text x="696.5" y="239.5" fill="#fb7185" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" text-anchor="middle">3 CYCLES LOST</text>
+  <text x="134" y="240" fill="#fda4af" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">PIPELINE FLUSH &amp; PC RELOAD PENALTY</text>
+  <text x="134" y="259" fill="#cbd5e1" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.2">1. Discard speculative instructions sitting in Stage 1 (Fetch) and Stage 2 (Decode)</text>
+  <text x="134" y="276" fill="#cbd5e1" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.2">2. Reload Program Counter (PC) with true branch target address</text>
+  <text x="134" y="293" fill="#cbd5e1" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.2">3. Refill pipeline from Flash memory → COST: 3 Lost CPU Cycles!</text>
+</svg>

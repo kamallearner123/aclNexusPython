@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 415" width="880" height="415" role="img" aria-label="Cortex-M 32-Byte Hardware Exception Stacking Frame">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111c33"/>
+    </linearGradient>
+    <linearGradient id="hdrGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#13203b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <marker id="arr-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fb7185"/>
+    </marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a78bfa"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#94a3b8"/>
+    </marker>
+    <pattern id="padHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#2a1220"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#be123c" stroke-width="2" opacity="0.55"/>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="880" height="415" rx="14" fill="url(#bgGrad)" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="0" y="0" width="880" height="58" rx="14" fill="url(#hdrGrad)"/>
+  <rect x="0" y="44" width="880" height="14" fill="url(#hdrGrad)"/>
+  <line x1="0" y1="58" x2="880" y2="58" stroke="#1e293b" stroke-width="1.2"/>
+  <circle cx="24" cy="29" r="5" fill="#34d399"/>
+  <text x="40" y="27" fill="#f8fafc" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="15.5" font-weight="800">Cortex-M 32-Byte Hardware Exception Stacking Frame</text>
+  <text x="40" y="45" fill="#94a3b8" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500">Caller-saved registers automatically stacked by hardware in 12 clock cycles when an interrupt triggers.</text>
+  <rect x="44" y="78" width="110" height="36" rx="6" fill="#0f172a" stroke="#334155"/>
+  <text x="99" y="100" fill="#94a3b8" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="middle">SP + 0x1C</text>
+  <rect x="162" y="78" width="100" height="36" rx="6" fill="#1e1938" stroke="#a78bfa" stroke-width="1.5"/>
+  <text x="212" y="100" fill="#f8fafc" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="800" text-anchor="middle">xPSR</text>
+  <rect x="270" y="78" width="376" height="36" rx="6" fill="#1e1938" stroke="#a78bfa" stroke-opacity="0.5"/>
+  <text x="284" y="100" fill="#e2e8f0" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.8">Program Status Register (execution flags)</text>
+  <rect x="44" y="118" width="110" height="36" rx="6" fill="#0f172a" stroke="#334155"/>
+  <text x="99" y="140" fill="#94a3b8" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="middle">SP + 0x18</text>
+  <rect x="162" y="118" width="100" height="36" rx="6" fill="#2a1220" stroke="#fb7185" stroke-width="1.5"/>
+  <text x="212" y="140" fill="#f8fafc" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="800" text-anchor="middle">PC</text>
+  <rect x="270" y="118" width="376" height="36" rx="6" fill="#2a1220" stroke="#fb7185" stroke-opacity="0.5"/>
+  <text x="284" y="140" fill="#e2e8f0" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.8">Return address: instruction to resume after ISR</text>
+  <rect x="44" y="158" width="110" height="36" rx="6" fill="#0f172a" stroke="#334155"/>
+  <text x="99" y="180" fill="#94a3b8" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="middle">SP + 0x14</text>
+  <rect x="162" y="158" width="100" height="36" rx="6" fill="#271f0e" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="212" y="180" fill="#f8fafc" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="800" text-anchor="middle">LR</text>
+  <rect x="270" y="158" width="376" height="36" rx="6" fill="#271f0e" stroke="#fbbf24" stroke-opacity="0.5"/>
+  <text x="284" y="180" fill="#e2e8f0" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.8">Link Register value prior to interrupt</text>
+  <rect x="44" y="198" width="110" height="36" rx="6" fill="#0f172a" stroke="#334155"/>
+  <text x="99" y="220" fill="#94a3b8" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="middle">SP + 0x10</text>
+  <rect x="162" y="198" width="100" height="36" rx="6" fill="#11223b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="212" y="220" fill="#f8fafc" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="800" text-anchor="middle">R12</text>
+  <rect x="270" y="198" width="376" height="36" rx="6" fill="#11223b" stroke="#38bdf8" stroke-opacity="0.5"/>
+  <text x="284" y="220" fill="#e2e8f0" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.8">Intra-procedure scratchpad register</text>
+  <rect x="44" y="238" width="110" height="36" rx="6" fill="#0f172a" stroke="#334155"/>
+  <text x="99" y="260" fill="#94a3b8" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="middle">SP + 0x0C</text>
+  <rect x="162" y="238" width="100" height="36" rx="6" fill="#11223b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="212" y="260" fill="#f8fafc" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="800" text-anchor="middle">R3</text>
+  <rect x="270" y="238" width="376" height="36" rx="6" fill="#11223b" stroke="#38bdf8" stroke-opacity="0.5"/>
+  <text x="284" y="260" fill="#e2e8f0" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.8">Argument / Scratch register 3</text>
+  <rect x="44" y="278" width="110" height="36" rx="6" fill="#0f172a" stroke="#334155"/>
+  <text x="99" y="300" fill="#94a3b8" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="middle">SP + 0x08</text>
+  <rect x="162" y="278" width="100" height="36" rx="6" fill="#11223b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="212" y="300" fill="#f8fafc" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="800" text-anchor="middle">R2</text>
+  <rect x="270" y="278" width="376" height="36" rx="6" fill="#11223b" stroke="#38bdf8" stroke-opacity="0.5"/>
+  <text x="284" y="300" fill="#e2e8f0" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.8">Argument / Scratch register 2</text>
+  <rect x="44" y="318" width="110" height="36" rx="6" fill="#0f172a" stroke="#334155"/>
+  <text x="99" y="340" fill="#94a3b8" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="middle">SP + 0x04</text>
+  <rect x="162" y="318" width="100" height="36" rx="6" fill="#11223b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="212" y="340" fill="#f8fafc" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="800" text-anchor="middle">R1</text>
+  <rect x="270" y="318" width="376" height="36" rx="6" fill="#11223b" stroke="#38bdf8" stroke-opacity="0.5"/>
+  <text x="284" y="340" fill="#e2e8f0" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.8">Argument / Scratch register 1</text>
+  <rect x="44" y="358" width="110" height="36" rx="6" fill="#0f172a" stroke="#334155"/>
+  <text x="99" y="380" fill="#94a3b8" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="middle">SP + 0x00</text>
+  <rect x="162" y="358" width="100" height="36" rx="6" fill="#0f2622" stroke="#34d399" stroke-width="1.5"/>
+  <text x="212" y="380" fill="#f8fafc" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="800" text-anchor="middle">R0</text>
+  <rect x="270" y="358" width="376" height="36" rx="6" fill="#0f2622" stroke="#34d399" stroke-opacity="0.5"/>
+  <text x="284" y="380" fill="#e2e8f0" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.8">Argument / Scratch register 0</text>
+  <rect x="666" y="98" width="184" height="118" rx="10" fill="#0e251f" stroke="#34d399" stroke-width="1.6"/>
+  <text x="680" y="120" fill="#6ee7b7" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">12-Cycle Auto Push</text>
+  <text x="680" y="139" fill="#cbd5e1" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.2">Hardware pushes all 8</text>
+  <text x="680" y="156" fill="#cbd5e1" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.2">registers (32 bytes)</text>
+  <text x="680" y="173" fill="#cbd5e1" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.2">automatically on IRQ</text>
+  <text x="680" y="190" fill="#cbd5e1" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.2">entry — C ISRs need</text>
+  <text x="680" y="207" fill="#cbd5e1" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.2">no asm wrapper!</text>
+  <line x1="690" y1="376" x2="650" y2="376" stroke="#34d399" stroke-width="2" marker-end="url(#arr-emerald)"/>
+  <text x="698" y="380" fill="#6ee7b7" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.2" font-weight="700">SP after Entry</text>
+</svg>

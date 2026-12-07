@@ -1,0 +1,314 @@
+[
+  {
+    "order": 1,
+    "image": "/static/img/courses/professional-c/diagrams/01_embedded_v_model.svg",
+    "filename": "01_embedded_v_model.svg",
+    "match_text": "1. SYSTEM REQUIREMENTS",
+    "title": "The Embedded Systems V-Model",
+    "description": "Illustrates bidirectional traceability in embedded C engineering: each left-hand specification and design stage (System Requirements, Architecture, Detailed Module Design, Defensive C Coding) maps horizontally to its matching right-hand verification stage (Unit Testing & Static Analysis, Integration & Driver Testing, System & HIL Integration, and Field Acceptance Trials)."
+  },
+  {
+    "order": 3,
+    "image": "/static/img/courses/professional-c/diagrams/02_twos_complement_8bit.svg",
+    "filename": "02_twos_complement_8bit.svg",
+    "match_text": "Binary Pattern: 1 1 1 1 1 1 1 1",
+    "title": "Two's Complement 8-Bit Signed Integer Evaluation",
+    "description": "Shows how signed 8-bit integers assign negative weight (-128) to the Most Significant Bit (Bit 7) and positive powers of two (+64 down to +1) to Bits 6–0, producing -1 for 0xFF (1111_1111) and INT8_MIN (-128) for 0x80 (1000_0000)."
+  },
+  {
+    "order": 3,
+    "image": "/static/img/courses/professional-c/diagrams/03_ieee754_float32.svg",
+    "filename": "03_ieee754_float32.svg",
+    "match_text": "Bit 31:        Sign bit S",
+    "title": "IEEE-754 Single-Precision (32-bit float) Bitfield Layout",
+    "description": "Breaks down the 32-bit binary32 floating-point format into its 1-bit Sign (Bit 31), 8-bit biased Exponent (Bits 30–23, bias +127), and 23-bit Mantissa (Bits 22–0 with implicit leading 1), along with the decoding formula (-1)^S × 2^(E-127) × (1.M)."
+  },
+  {
+    "order": 5,
+    "image": "/static/img/courses/professional-c/diagrams/04_cortex_m_pipeline_flush.svg",
+    "filename": "04_cortex_m_pipeline_flush.svg",
+    "match_text": "Stage 1: FETCH",
+    "title": "ARM Cortex-M 3-Stage Pipeline Flush on Branch Misprediction",
+    "description": "Demonstrates how an unexpected branch condition evaluated in Stage 3 (Execute) forces the processor to discard speculatively fetched and decoded instructions in Stages 1–2 and reload the Program Counter, incurring a 3-cycle stall penalty."
+  },
+  {
+    "order": 6,
+    "image": "/static/img/courses/professional-c/diagrams/05_cortex_m_stack_frame.svg",
+    "filename": "05_cortex_m_stack_frame.svg",
+    "match_text": "Caller's Stack Frame",
+    "title": "Anatomy of an ARM Cortex-M Function Stack Frame (AAPCS)",
+    "description": "Depicts a full-descending stack growing from high to low memory addresses, showing how overflow arguments, saved Link Register (LR), callee-saved registers (R4–R11), Frame Pointer (R7), local variables, and 8-byte AAPCS alignment padding are organized between function entry and body execution."
+  },
+  {
+    "order": 7,
+    "image": "/static/img/courses/professional-c/diagrams/06_virtual_vs_physical_memory.svg",
+    "filename": "06_virtual_vs_physical_memory.svg",
+    "match_text": "VIRTUAL MEMORY (Linux POSIX",
+    "title": "Virtual Memory (Linux POSIX) vs. Flat Physical Memory (ARM Cortex-M)",
+    "description": "Contrasts an MMU-managed 64-bit Linux virtual address space (NULL trap page, .text, .data/.bss, mmap/Heap, User Stack, and Ring-0 Kernel space) against a flat bare-metal Cortex-M physical memory map (Flash ROM, SRAM, Peripherals MMIO, and System Control Space)."
+  },
+  {
+    "order": 8,
+    "image": "/static/img/courses/professional-c/diagrams/07_dma_circular_ring_buffer.svg",
+    "filename": "07_dma_circular_ring_buffer.svg",
+    "match_text": "CIRCULAR RING BUFFER",
+    "title": "Zero-Copy DMA Circular Ring Buffer",
+    "description": "Shows an 8-slot (2^N) circular ring buffer where the hardware DMA ISR advances the Head pointer while firmware reads from the Tail pointer, using fast bitwise masking (idx & (N-1)) instead of expensive modulo division."
+  },
+  {
+    "order": 10,
+    "image": "/static/img/courses/professional-c/diagrams/08_struct_memory_padding.svg",
+    "filename": "08_struct_memory_padding.svg",
+    "match_text": "Suboptimal Struct Layout",
+    "title": "C Struct Alignment, Padding, and Member Ordering Optimization",
+    "description": "Compares a poorly ordered struct occupying 12 bytes (5 bytes wasted as alignment padding) against the exact same fields sorted from largest to smallest alignment (uint32_t, uint16_t, uint8_t), shrinking the struct to 8 bytes and reclaiming 33% RAM."
+  },
+  {
+    "order": 17,
+    "image": "/static/img/courses/professional-c/diagrams/09_make_dependency_dag.svg",
+    "filename": "09_make_dependency_dag.svg",
+    "match_text": "firmware.elf  │ (mtime: 10:04:15)",
+    "title": "GNU Make DAG Dependency Resolution & Timestamp Traversal",
+    "description": "Visualizes how GNU Make evaluates modification timestamps across a Directed Acyclic Graph (DAG): modifying shared header sensor.h (10:05:00) invalidates both main.o and sensor.o (10:04:10), automatically triggering minimal recompilation and relinking of firmware.elf."
+  },
+  {
+    "order": 18,
+    "image": "/static/img/courses/professional-c/diagrams/10_debugger_architectures.svg",
+    "filename": "10_debugger_architectures.svg",
+    "match_text": "Linux Host Debugging (ptrace)",
+    "title": "Debugger Architectural Paradigms: Host ptrace vs. Embedded Remote Serial Protocol",
+    "description": "Compares native Linux debugging (GDB controlling a target process through kernel ptrace syscalls and SIGTRAP) with embedded bare-metal debugging (arm-none-eabi-gdb talking over TCP port 3333 RSP to OpenOCD/J-Link, which drives ARM Cortex-M DWT/FPB hardware over SWD/JTAG)."
+  },
+  {
+    "order": 19,
+    "image": "/static/img/courses/professional-c/diagrams/11_valgrind_vs_sanitizers.svg",
+    "filename": "11_valgrind_vs_sanitizers.svg",
+    "match_text": "Dynamic Binary Translation (Valgrind)",
+    "title": "Dynamic Verification Compared: Valgrind vs. Compiler Sanitizers",
+    "description": "Contrasts Valgrind's dynamic JIT binary translation (no recompile needed, 10x–25x slowdown) against compile-time instrumentation with GCC/Clang sanitizers (ASan/UBSan/TSan injecting redzones and shadow-memory checks at just 1.5x–2x overhead)."
+  },
+  {
+    "order": 20,
+    "image": "/static/img/courses/professional-c/diagrams/12_static_analysis_pipeline.svg",
+    "filename": "12_static_analysis_pipeline.svg",
+    "match_text": "Abstract Syntax Tree (AST)",
+    "title": "Static Analysis Engine Pipeline (Cppcheck & Clang-Tidy)",
+    "description": "Traces how static analyzers lex and parse C source code into an Abstract Syntax Tree (AST) and Control Flow Graph (CFG), then run parallel Data Flow/Taint Analysis and Symbolic Execution to report memory defects and MISRA violations before runtime."
+  },
+  {
+    "order": 21,
+    "image": "/static/img/courses/professional-c/diagrams/13_cpu_latency_hierarchy.svg",
+    "filename": "13_cpu_latency_hierarchy.svg",
+    "match_text": "Access Latency (Cycles)",
+    "title": "Microarchitectural Memory & Storage Latency Hierarchy",
+    "description": "Compares hardware access latency across CPU registers (1 cycle), L1/L2/L3 caches (4–50 cycles), DDR4/DDR5 DRAM (150–250 cycles), NVMe flash (~20,000 cycles), and spinning disks (~10M cycles), translated into intuitive human time scales."
+  },
+  {
+    "order": 22,
+    "image": "/static/img/courses/professional-c/diagrams/14_embedded_testing_pyramid.svg",
+    "filename": "14_embedded_testing_pyramid.svg",
+    "match_text": "Hardware-In-The-Loop",
+    "title": "The Embedded Software Testing Pyramid",
+    "description": "Shows the recommended distribution of automated tests: thousands of fast, mocked host-compiled Unit Tests (Unity/CMock) at the base, supported by Integration and System/Board tests, with expensive physical Hardware-in-the-Loop (HIL) benches focused at the apex."
+  },
+  {
+    "order": 23,
+    "image": "/static/img/courses/professional-c/diagrams/15_hardware_mocking_strategies.svg",
+    "filename": "15_hardware_mocking_strategies.svg",
+    "match_text": "Strategy 1: Virtual Memory Struct Redirection",
+    "title": "Hardware Mocking & HAL Emulation Architectures Compared",
+    "description": "Summarizes three production strategies for isolating C firmware from silicon during host testing: compile-time virtual register struct redirection (#ifdef HOST_TEST), GNU linker --wrap interposition, and runtime OOP VTable dependency injection."
+  },
+  {
+    "order": 24,
+    "image": "/static/img/courses/professional-c/diagrams/16_code_coverage_hierarchy.svg",
+    "filename": "16_code_coverage_hierarchy.svg",
+    "match_text": "Statement (Line) Coverage",
+    "title": "The Structural Code Coverage Hierarchy (Statement, Branch, MC/DC)",
+    "description": "Illustrates escalating structural verification rigor from Statement Coverage (every line executed), through Branch/Decision Coverage (every branch True and False), up to safety-critical MC/DC (every condition independently affects the decision outcome, required by ASIL-D and DO-178C Level A)."
+  },
+  {
+    "order": 25,
+    "image": "/static/img/courses/professional-c/diagrams/17_embedded_ci_pipeline.svg",
+    "filename": "17_embedded_ci_pipeline.svg",
+    "match_text": "Gate 1: Code Lint & Format",
+    "title": "Production Embedded C Six-Gate CI/CD Pipeline",
+    "description": "Maps a production firmware continuous integration workflow from Git Push through six automated quality gates—Lint/Format, Static Analysis, Host Unit Tests & Coverage, Cross-Compilation (-Werror), Headless QEMU Emulation, and Flash/SRAM Memory Budget Audit—before releasing signed artifacts and SBOMs."
+  },
+  {
+    "order": 26,
+    "image": "/static/img/courses/professional-c/diagrams/18_linux_vfs_objects.svg",
+    "filename": "18_linux_vfs_objects.svg",
+    "match_text": "files_struct (Descriptor Table)",
+    "title": "Linux Kernel VFS Object Relationships",
+    "description": "Shows how a process's per-task file descriptor table (FD 0, 1, 2, 3) points to kernel open file descriptions (struct file tracking offset f_pos and flags), which reference underlying struct inodes (metadata/size) backed by TTY hardware or Ext4/NVMe storage."
+  },
+  {
+    "order": 27,
+    "image": "/static/img/courses/professional-c/diagrams/19_select_poll_vs_epoll.svg",
+    "filename": "19_select_poll_vs_epoll.svg",
+    "match_text": "select() / poll() - O(N)",
+    "title": "Algorithmic Scaling Comparison: select()/poll() vs. epoll",
+    "description": "Explains why select() and poll() degrade linearly at O(N) by copying and scanning 10,000 file descriptors on every syscall, whereas epoll maintains an ISR-populated kernel ready-list (rdllist) and returns only the active descriptors in O(1) time."
+  },
+  {
+    "order": 28,
+    "image": "/static/img/courses/professional-c/diagrams/20_cow_page_fault.svg",
+    "filename": "20_cow_page_fault.svg",
+    "match_text": "Shared Physical Page (Read-Only)",
+    "title": "Copy-on-Write (COW) Page Fault Architecture on fork()",
+    "description": "Demonstrates how Linux avoids copying process memory during fork() by mapping Parent and Child page tables to shared Read-Only physical pages, only allocating and duplicating a private 4 KB Read/Write page when a write triggers an MMU page fault."
+  },
+  {
+    "order": 29,
+    "image": "/static/img/courses/professional-c/diagrams/21_thread_stack_guard_page.svg",
+    "filename": "21_thread_stack_guard_page.svg",
+    "match_text": "Thread Stack Top (Stack Pointer",
+    "title": "POSIX Thread Stack Layout & 4 KB Guard Page Protection",
+    "description": "Illustrates a POSIX thread's downward-growing stack bordered at the bottom by an unmapped 4 KB PROT_NONE guard page so any stack overflow triggers an immediate, diagnosable SIGSEGV instead of silently corrupting adjacent memory."
+  },
+  {
+    "order": 31,
+    "image": "/static/img/courses/professional-c/diagrams/22_signalfd_epoll_architecture.svg",
+    "filename": "22_signalfd_epoll_architecture.svg",
+    "match_text": "Blocked by sigprocmask()",
+    "title": "signalfd(2) Architecture: Unifying POSIX Signals into epoll",
+    "description": "Shows how masking asynchronous signals (SIGINT, SIGTERM) with sigprocmask() and routing them through a signalfd descriptor lets a single epoll_wait() event loop handle graceful shutdown synchronously using standard C library functions."
+  },
+  {
+    "order": 32,
+    "image": "/static/img/courses/professional-c/diagrams/23_binary_wire_framing.svg",
+    "filename": "23_binary_wire_framing.svg",
+    "match_text": "Magic Code (2 Bytes)",
+    "title": "Length-Prefixed Binary Wire Framing over TCP",
+    "description": "Details a robust binary network packet structure (2-byte Magic 0xAA55, 2-byte Payload Length, N-byte Telemetry Payload, and 2-byte CRC16) that lets TCP receivers deterministically reassemble fragmented byte streams."
+  },
+  {
+    "order": 33,
+    "image": "/static/img/courses/professional-c/diagrams/24_cortex_m_bus_memory_map.svg",
+    "filename": "24_cortex_m_bus_memory_map.svg",
+    "match_text": "System Control Space (NVIC, SysTick, MPU",
+    "title": "ARM Cortex-M 4 GB Memory Map & Internal Bus Matrix",
+    "description": "Maps the Cortex-M fixed 32-bit address space—Flash ROM (0x08000000), SRAM (0x20000000), APB1/APB2/AHB1 Peripherals (0x40000000), External Devices (0x60000000), and System Control Space (0xE0000000)—to their dedicated internal hardware buses."
+  },
+  {
+    "order": 34,
+    "image": "/static/img/courses/professional-c/diagrams/25_linker_flash_to_sram.svg",
+    "filename": "25_linker_flash_to_sram.svg",
+    "match_text": "Physical Flash ROM (0x08000000",
+    "title": "GNU Linker Script Section Mapping: Flash (LMA) to SRAM (VMA)",
+    "description": "Shows how non-volatile Flash holds .isr_vector, .text, .rodata, and .data initializers (Load Memory Address), while Reset_Handler copies .data into volatile SRAM (Virtual/Execution Address), zeroes .bss, and leaves free RAM between the upward-growing Heap and downward-growing Stack."
+  },
+  {
+    "order": 35,
+    "image": "/static/img/courses/professional-c/diagrams/26_cortex_m_reset_sequence.svg",
+    "filename": "26_cortex_m_reset_sequence.svg",
+    "match_text": "Hardware samples BOOT pins",
+    "title": "ARM Cortex-M Hardware Power-On Reset Sequence",
+    "description": "Traces the deterministic hardware boot sequence: releasing Reset, sampling BOOT pins, loading the initial Main Stack Pointer from 0x00000000, loading the Thumb-mode Reset Vector into PC from 0x00000004, and entering Reset_Handler()."
+  },
+  {
+    "order": 36,
+    "image": "/static/img/courses/professional-c/diagrams/27_cortex_m_vector_table.svg",
+    "filename": "27_cortex_m_vector_table.svg",
+    "match_text": "Initial MSP Value",
+    "title": "ARM Cortex-M Physical Vector Table Layout in Flash",
+    "description": "Displays the hardware exception vector table starting at address 0x0000_0000, separating Core System Exceptions (Vectors 0–15: MSP, Reset, NMI, Faults, SVCall, PendSV, SysTick) from Silicon Peripheral Interrupts (Vectors 16+: WWDG, PVD, TIM2, USART2)."
+  },
+  {
+    "order": 36,
+    "image": "/static/img/courses/professional-c/diagrams/28_cortex_m_hw_stacking_frame.svg",
+    "filename": "28_cortex_m_hw_stacking_frame.svg",
+    "match_text": "Cortex-M Hardware Stacking Frame (32 Bytes)",
+    "title": "ARM Cortex-M 12-Cycle Hardware Exception Stacking Frame",
+    "description": "Shows the exact 32-byte (8-register) stack frame—R0, R1, R2, R3, R12, LR, PC, and xPSR—automatically pushed by hardware during interrupt entry so standard C functions can serve directly as interrupt handlers."
+  },
+  {
+    "order": 37,
+    "image": "/static/img/courses/professional-c/diagrams/29_rtos_context_switch.svg",
+    "filename": "29_rtos_context_switch.svg",
+    "match_text": "Dual Stack Pointers:",
+    "title": "Cortex-M Dual Stack (MSP/PSP) & Preemptive RTOS Context Switch",
+    "description": "Explains how FreeRTOS separates kernel/ISR execution (MSP) from user tasks (PSP) and uses a 1 kHz SysTick interrupt to pend the lowest-priority PendSV exception, which atomically swaps R4–R11 and TCB stack pointers between Task A and Task B."
+  },
+  {
+    "order": 38,
+    "image": "/static/img/courses/professional-c/diagrams/30_misra_rule_hierarchy.svg",
+    "filename": "30_misra_rule_hierarchy.svg",
+    "match_text": "Mandatory Rules:",
+    "title": "MISRA C:2012 Rule Categorization Hierarchy",
+    "description": "Contrasts the three MISRA C compliance levels: Mandatory rules (zero deviations allowed), Required rules (formal signed Engineering Deviation Permit required), and Advisory rules (recommended best practices)."
+  },
+  {
+    "order": 39,
+    "image": "/static/img/courses/professional-c/diagrams/31_misra_vs_cert_spectrum.svg",
+    "filename": "31_misra_vs_cert_spectrum.svg",
+    "match_text": "MISRA C:2012 / 2023",
+    "title": "Safety vs. Security Standards: MISRA C and SEI CERT C",
+    "description": "Compares MISRA C (functional safety, determinism, and banning ambiguous C constructs for closed embedded ECUs) with CERT C (cybersecurity, preventing buffer overflows, integer exploits, and tainted inputs in connected IoT and Linux services)."
+  },
+  {
+    "order": 40,
+    "image": "/static/img/courses/professional-c/diagrams/32_four_layer_embedded_arch.svg",
+    "filename": "32_four_layer_embedded_arch.svg",
+    "match_text": "Layer 4: APPLICATION",
+    "title": "The 4-Layer Embedded Firmware Architectural Hierarchy",
+    "description": "Illustrates clean vertical separation across Application Logic (Layer 4), Middleware & External Device Drivers (Layer 3), Hardware Abstraction Layer (Layer 2), and Low-Layer Silicon MMIO Registers (Layer 1), connected via abstract interfaces."
+  },
+  {
+    "order": 41,
+    "image": "/static/img/courses/professional-c/diagrams/33_iso_c_struct_upcasting.svg",
+    "filename": "33_iso_c_struct_upcasting.svg",
+    "match_text": "struct base_sensor",
+    "title": "ISO C Struct Inheritance & Memory Layout Guarantee (§6.7.2.1)",
+    "description": "Visualizes how embedding struct base_sensor as the first member of struct derived_imu guarantees both share byte offset 0x00 with zero leading padding, making pointer upcasting strictly valid in ISO C."
+  },
+  {
+    "order": 43,
+    "image": "/static/img/courses/professional-c/diagrams/34_bootloader_flash_partition_map.svg",
+    "filename": "34_bootloader_flash_partition_map.svg",
+    "match_text": "Bootloader Code & Vector Table (Sector 0",
+    "title": "512 KB Bare-Metal Bootloader Flash Partition Map",
+    "description": "Maps a failsafe dual-slot microcontroller flash layout containing the 32 KB Bootloader (Sector 0), 128-byte CRC32 Image Header (Sector 1), 224 KB Primary Application Slot A, 240 KB Golden Fallback Slot B, and 16 KB Non-Volatile OTA Flag Sector."
+  },
+  {
+    "order": 44,
+    "image": "/static/img/courses/professional-c/diagrams/35_intrusive_free_list_pool.svg",
+    "filename": "35_intrusive_free_list_pool.svg",
+    "match_text": "Unallocated Block in Pool:",
+    "title": "Intrusive Free-List Memory Pool Architecture",
+    "description": "Shows how a fixed-block deterministic allocator stores its free-list next pointer directly inside unallocated payload space, allowing the user to overwrite those bytes upon allocation for O(1) speed and 0-byte per-block header overhead."
+  },
+  {
+    "order": 45,
+    "image": "/static/img/courses/professional-c/diagrams/36_circular_dma_idle_uart.svg",
+    "filename": "36_circular_dma_idle_uart.svg",
+    "match_text": "Hardware Shift Register",
+    "title": "Circular DMA + IDLE-Line UART Reception Architecture",
+    "description": "Traces high-speed serial bytes moving from the UART RX pin through the shift register and USART->DR directly into a circular SRAM buffer via DMA (0% CPU), triggering a single USART_IT_IDLE interrupt only after an entire packet burst finishes."
+  },
+  {
+    "order": 47,
+    "image": "/static/img/courses/professional-c/diagrams/37_embedded_cli_architecture.svg",
+    "filename": "37_embedded_cli_architecture.svg",
+    "match_text": "Non-Blocking Character Ingestion",
+    "title": "Non-Blocking Embedded CLI Shell Architecture",
+    "description": "Illustrates how an asynchronous UART character stream is routed through a non-blocking parser handling Backspace editing, Tab auto-completion, VT100 Arrow Key history recall, and Enter-triggered command-table dispatch."
+  },
+  {
+    "order": 48,
+    "image": "/static/img/courses/professional-c/diagrams/38_triple_redundant_sensor_fusion.svg",
+    "filename": "38_triple_redundant_sensor_fusion.svg",
+    "match_text": "Plausibility & Delta Check",
+    "title": "Triple-Redundant Sensor Voting & Fusion Flow (TMR)",
+    "description": "Depicts three independent accelerometer channels (SPI 1, SPI 2, I2C 1) feeding a Plausibility & Delta Check (updating Fault Counters A/B/C) and a Median Voter Algorithm (updating Health Status Flags) to output a fault-tolerant fused reading."
+  },
+  {
+    "order": 49,
+    "image": "/static/img/courses/professional-c/diagrams/39_hardfault_stack_frame.svg",
+    "filename": "39_hardfault_stack_frame.svg",
+    "match_text": "Top of Active Stack (MSP or PSP",
+    "title": "Hardware Exception Stack Frame on ARM Cortex-M HardFault",
+    "description": "Shows the 8 stacked registers (R0–R3, R12, LR, PC, xPSR) preserved on MSP or PSP during a HardFault, highlighting how the stacked PC pinpoints the exact faulting instruction and LR identifies the calling function for post-mortem addr2line analysis."
+  }
+]

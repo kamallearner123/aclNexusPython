@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 445" width="900" height="445" role="img" aria-label="ARM Cortex-M Dual Stack &amp; Preemptive RTOS Context Switch">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111c33"/>
+    </linearGradient>
+    <linearGradient id="hdrGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#13203b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <marker id="arr-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fb7185"/>
+    </marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a78bfa"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#94a3b8"/>
+    </marker>
+    <pattern id="padHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#2a1220"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#be123c" stroke-width="2" opacity="0.55"/>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="900" height="445" rx="14" fill="url(#bgGrad)" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="0" y="0" width="900" height="58" rx="14" fill="url(#hdrGrad)"/>
+  <rect x="0" y="44" width="900" height="14" fill="url(#hdrGrad)"/>
+  <line x1="0" y1="58" x2="900" y2="58" stroke="#1e293b" stroke-width="1.2"/>
+  <circle cx="24" cy="29" r="5" fill="#a78bfa"/>
+  <text x="40" y="27" fill="#f8fafc" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="15.5" font-weight="800">ARM Cortex-M Dual Stack &amp; Preemptive RTOS Context Switch</text>
+  <text x="40" y="45" fill="#94a3b8" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500">SysTick schedules and defers context switching to lowest-priority PendSV so high-priority hardware ISRs are never delayed.</text>
+  <rect x="32" y="74" width="410" height="58" rx="10" fill="#25111d" stroke="#fb7185" stroke-width="1.6"/>
+  <text x="46" y="96" fill="#fda4af" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">MSP — Main Stack Pointer</text>
+  <text x="46" y="115" fill="#cbd5e1" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.2">Used exclusively by OS Kernel &amp; Hardware ISRs (Handler Mode)</text>
+  <rect x="458" y="74" width="410" height="58" rx="10" fill="#11223b" stroke="#38bdf8" stroke-width="1.6"/>
+  <text x="472" y="96" fill="#bae6fd" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">PSP — Process Stack Pointer</text>
+  <text x="472" y="115" fill="#cbd5e1" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.2">Used exclusively by User RTOS Tasks (Thread Mode)</text>
+  <rect x="32" y="156" width="200" height="62" rx="10" fill="#11223b" stroke="#38bdf8" stroke-width="1.6"/>
+  <text x="132.0" y="184.0" fill="#f8fafc" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">Running Task A</text>
+  <text x="132.0" y="201.0" fill="#94a3b8" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="10.8" text-anchor="middle">Executes using PSP</text>
+  <line x1="232" y1="187" x2="294" y2="187" stroke="#fbbf24" stroke-width="2" marker-end="url(#arr-amber)"/>
+  <rect x="298" y="156" width="266" height="62" rx="10" fill="#271f0e" stroke="#fbbf24" stroke-width="1.6"/>
+  <text x="431.0" y="184.0" fill="#f8fafc" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">SysTick Interrupt (1 kHz)</text>
+  <text x="431.0" y="201.0" fill="#94a3b8" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="10.8" text-anchor="middle">Selects Task B • Pends PendSV (lowest prio)</text>
+  <line x1="564" y1="187" x2="626" y2="187" stroke="#a78bfa" stroke-width="2" marker-end="url(#arr-violet)"/>
+  <rect x="630" y="156" width="238" height="62" rx="10" fill="#1e1938" stroke="#a78bfa" stroke-width="1.6"/>
+  <text x="749.0" y="184.0" fill="#f8fafc" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">PendSV Exception Fires</text>
+  <text x="749.0" y="201.0" fill="#94a3b8" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="10.8" text-anchor="middle">Runs only when no other ISRs active</text>
+  <path d="M 749 218 L 749 238 L 450 238 L 450 250" fill="none" stroke="#a78bfa" stroke-width="2" marker-end="url(#arr-violet)"/>
+  <rect x="32" y="254" width="836" height="118" rx="10" fill="#0e221e" stroke="#34d399" stroke-width="1.6"/>
+  <text x="46" y="276" fill="#6ee7b7" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">Inside PendSV_Handler() — Atomic Context Switch Sequence</text>
+  <text x="46" y="295" fill="#cbd5e1" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.2">1. Hardware auto-stacked R0–R3, R12, LR, PC, xPSR onto Task A&#x27;s PSP stack</text>
+  <text x="46" y="312" fill="#cbd5e1" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.2">2. Software pushes callee-saved registers R4–R11 onto Task A&#x27;s stack &amp; saves SP into Task A&#x27;s TCB</text>
+  <text x="46" y="329" fill="#cbd5e1" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.2">3. Scheduler loads Task B&#x27;s saved SP from Task B&#x27;s TCB (Task Control Block)</text>
+  <text x="46" y="346" fill="#cbd5e1" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.2">4. Software pops R4–R11 from Task B&#x27;s stack &amp; executes EXC_RETURN → hardware pops R0–R3, PC, xPSR</text>
+  <line x1="450" y1="372" x2="450" y2="392" stroke="#34d399" stroke-width="2.2" marker-end="url(#arr-emerald)"/>
+  <rect x="260" y="396" width="380" height="36" rx="10" fill="#0c2b21" stroke="#34d399" stroke-width="1.6"/>
+  <text x="450.0" y="418.5" fill="#6ee7b7" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">Execution Resumes Seamlessly in Task B (PSP)</text>
+</svg>

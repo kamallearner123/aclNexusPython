@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" width="900" height="480" role="img" aria-label="ARM Cortex-M Physical Vector Table Layout in Flash">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111c33"/>
+    </linearGradient>
+    <linearGradient id="hdrGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#13203b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <marker id="arr-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fb7185"/>
+    </marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a78bfa"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#94a3b8"/>
+    </marker>
+    <pattern id="padHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#2a1220"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#be123c" stroke-width="2" opacity="0.55"/>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="900" height="480" rx="14" fill="url(#bgGrad)" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="0" y="0" width="900" height="58" rx="14" fill="url(#hdrGrad)"/>
+  <rect x="0" y="44" width="900" height="14" fill="url(#hdrGrad)"/>
+  <line x1="0" y1="58" x2="900" y2="58" stroke="#1e293b" stroke-width="1.2"/>
+  <circle cx="24" cy="29" r="5" fill="#a78bfa"/>
+  <text x="40" y="27" fill="#f8fafc" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="15.5" font-weight="800">ARM Cortex-M Physical Vector Table Layout in Flash</text>
+  <text x="40" y="45" fill="#94a3b8" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500">Fixed-offset array of 32-bit addresses starting at 0x0000_0000 (Core Exceptions 0–15 above dashed line; Peripheral IRQs 16+ below).</text>
+  <rect x="30" y="72" width="840" height="28" rx="6" fill="#1e293b"/>
+  <text x="44" y="90" fill="#94a3b8" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="800">FLASH ADDRESS</text>
+  <text x="188" y="90" fill="#94a3b8" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="800">VECTOR #</text>
+  <text x="294" y="90" fill="#94a3b8" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11" font-weight="800">EXCEPTION / IRQ HANDLER</text>
+  <text x="546" y="90" fill="#94a3b8" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11" font-weight="800">PURPOSE</text>
+  <rect x="30" y="106" width="840" height="30" rx="5" fill="#101a30"/>
+  <rect x="30" y="106" width="4" height="30" rx="2" fill="#38bdf8"/>
+  <text x="44" y="125" fill="#38bdf8" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.2" font-weight="700">0x0000_0000</text>
+  <text x="188" y="125" fill="#cbd5e1" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">0</text>
+  <text x="294" y="125" fill="#f8fafc" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.8" font-weight="700">Initial MSP Value</text>
+  <text x="546" y="125" fill="#94a3b8" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.2">Top of Main Stack in SRAM</text>
+  <rect x="30" y="139" width="840" height="30" rx="5" fill="#0d1527"/>
+  <rect x="30" y="139" width="4" height="30" rx="2" fill="#34d399"/>
+  <text x="44" y="158" fill="#34d399" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.2" font-weight="700">0x0000_0004</text>
+  <text x="188" y="158" fill="#cbd5e1" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">1</text>
+  <text x="294" y="158" fill="#f8fafc" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.8" font-weight="700">Reset Handler</text>
+  <text x="546" y="158" fill="#94a3b8" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.2">First instruction executed on boot</text>
+  <rect x="30" y="172" width="840" height="30" rx="5" fill="#101a30"/>
+  <rect x="30" y="172" width="4" height="30" rx="2" fill="#fbbf24"/>
+  <text x="44" y="191" fill="#fbbf24" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.2" font-weight="700">0x0000_0008</text>
+  <text x="188" y="191" fill="#cbd5e1" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">2</text>
+  <text x="294" y="191" fill="#f8fafc" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.8" font-weight="700">NMI Handler</text>
+  <text x="546" y="191" fill="#94a3b8" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.2">Non-Maskable Interrupt (Clock security)</text>
+  <rect x="30" y="205" width="840" height="30" rx="5" fill="#0d1527"/>
+  <rect x="30" y="205" width="4" height="30" rx="2" fill="#fb7185"/>
+  <text x="44" y="224" fill="#fb7185" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.2" font-weight="700">0x0000_000C</text>
+  <text x="188" y="224" fill="#cbd5e1" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">3</text>
+  <text x="294" y="224" fill="#f8fafc" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.8" font-weight="700">HardFault Handler</text>
+  <text x="546" y="224" fill="#94a3b8" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.2">Unrecoverable bus or execution fault</text>
+  <rect x="30" y="238" width="840" height="30" rx="5" fill="#101a30"/>
+  <rect x="30" y="238" width="4" height="30" rx="2" fill="#fb7185"/>
+  <text x="44" y="257" fill="#fb7185" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.2" font-weight="700">0x0000_0010–18</text>
+  <text x="188" y="257" fill="#cbd5e1" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">4 – 6</text>
+  <text x="294" y="257" fill="#f8fafc" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.8" font-weight="700">MemManage / Bus / UsageFault</text>
+  <text x="546" y="257" fill="#94a3b8" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.2">MPU violation, AHB error, divide-by-zero</text>
+  <rect x="30" y="271" width="840" height="30" rx="5" fill="#0d1527"/>
+  <rect x="30" y="271" width="4" height="30" rx="2" fill="#a78bfa"/>
+  <text x="44" y="290" fill="#a78bfa" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.2" font-weight="700">0x0000_002C</text>
+  <text x="188" y="290" fill="#cbd5e1" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">11</text>
+  <text x="294" y="290" fill="#f8fafc" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.8" font-weight="700">SVCall Handler</text>
+  <text x="546" y="290" fill="#94a3b8" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.2">Supervisor Call (OS system calls)</text>
+  <rect x="30" y="304" width="840" height="30" rx="5" fill="#101a30"/>
+  <rect x="30" y="304" width="4" height="30" rx="2" fill="#a78bfa"/>
+  <text x="44" y="323" fill="#a78bfa" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.2" font-weight="700">0x0000_0038</text>
+  <text x="188" y="323" fill="#cbd5e1" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">14</text>
+  <text x="294" y="323" fill="#f8fafc" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.8" font-weight="700">PendSV Handler</text>
+  <text x="546" y="323" fill="#94a3b8" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.2">Pended Service Call (RTOS context switch)</text>
+  <rect x="30" y="337" width="840" height="30" rx="5" fill="#0d1527"/>
+  <rect x="30" y="337" width="4" height="30" rx="2" fill="#a78bfa"/>
+  <text x="44" y="356" fill="#a78bfa" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.2" font-weight="700">0x0000_003C</text>
+  <text x="188" y="356" fill="#cbd5e1" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">15</text>
+  <text x="294" y="356" fill="#f8fafc" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.8" font-weight="700">SysTick Handler</text>
+  <text x="546" y="356" fill="#94a3b8" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.2">System Tick Timer (RTOS scheduler tick)</text>
+  <line x1="30" y1="367" x2="870" y2="367" stroke="#2dd4bf" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <rect x="30" y="370" width="840" height="30" rx="5" fill="#101a30"/>
+  <rect x="30" y="370" width="4" height="30" rx="2" fill="#2dd4bf"/>
+  <text x="44" y="389" fill="#2dd4bf" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.2" font-weight="700">0x0000_0040</text>
+  <text x="188" y="389" fill="#cbd5e1" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">16 (IRQ 0)</text>
+  <text x="294" y="389" fill="#f8fafc" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.8" font-weight="700">WWDG / PVD / External IRQs</text>
+  <text x="546" y="389" fill="#94a3b8" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.2">Window Watchdog, Power Voltage Detector...</text>
+  <rect x="30" y="403" width="840" height="30" rx="5" fill="#0d1527"/>
+  <rect x="30" y="403" width="4" height="30" rx="2" fill="#2dd4bf"/>
+  <text x="44" y="422" fill="#2dd4bf" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.2" font-weight="700">0x0000_00E4</text>
+  <text x="188" y="422" fill="#cbd5e1" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">56 (IRQ 40)</text>
+  <text x="294" y="422" fill="#f8fafc" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.8" font-weight="700">TIM2_IRQHandler</text>
+  <text x="546" y="422" fill="#94a3b8" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.2">General Purpose Timer 2 Interrupt</text>
+  <rect x="30" y="436" width="840" height="30" rx="5" fill="#101a30"/>
+  <rect x="30" y="436" width="4" height="30" rx="2" fill="#2dd4bf"/>
+  <text x="44" y="455" fill="#2dd4bf" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.2" font-weight="700">0x0000_0128</text>
+  <text x="188" y="455" fill="#cbd5e1" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">73 (IRQ 57)</text>
+  <text x="294" y="455" fill="#f8fafc" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.8" font-weight="700">USART2_IRQHandler</text>
+  <text x="546" y="455" fill="#94a3b8" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.2">Serial Port 2 Transmit / Receive Interrupt</text>
+</svg>

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 375" width="880" height="375" role="img" aria-label="MISRA C:2012 Rule Categorization Hierarchy">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111c33"/>
+    </linearGradient>
+    <linearGradient id="hdrGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#13203b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <marker id="arr-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fb7185"/>
+    </marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a78bfa"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#94a3b8"/>
+    </marker>
+    <pattern id="padHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#2a1220"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#be123c" stroke-width="2" opacity="0.55"/>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="880" height="375" rx="14" fill="url(#bgGrad)" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="0" y="0" width="880" height="58" rx="14" fill="url(#hdrGrad)"/>
+  <rect x="0" y="44" width="880" height="14" fill="url(#hdrGrad)"/>
+  <line x1="0" y1="58" x2="880" y2="58" stroke="#1e293b" stroke-width="1.2"/>
+  <circle cx="24" cy="29" r="5" fill="#fb7185"/>
+  <text x="40" y="27" fill="#f8fafc" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="15.5" font-weight="800">MISRA C:2012 Rule Categorization Hierarchy</text>
+  <text x="40" y="45" fill="#94a3b8" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500">Three enforcement tiers governing compliance audits in automotive, medical, and aerospace firmware.</text>
+  <rect x="44" y="78" width="792" height="82" rx="10" fill="#2a1220" stroke="#fb7185" stroke-width="1.6"/>
+  <rect x="705" y="86" width="121" height="20" rx="10" fill="#fb7185" fill-opacity="0.18" stroke="#fb7185" stroke-width="1"/>
+  <text x="765.5" y="99.5" fill="#fb7185" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" text-anchor="middle">ZERO DEVIATIONS</text>
+  <text x="58" y="100" fill="#fda4af" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">1. Mandatory Rules</text>
+  <text x="58" y="119" fill="#cbd5e1" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.2">Zero tolerance — CANNOT be deviated under any circumstances!</text>
+  <text x="58" y="136" fill="#cbd5e1" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.2">Examples: Rule 9.1 (No uninitialized automatic variables), Rule 22.1 (No memory leaks).</text>
+  <rect x="44" y="176" width="792" height="82" rx="10" fill="#271f0e" stroke="#fbbf24" stroke-width="1.6"/>
+  <rect x="698" y="184" width="128" height="20" rx="10" fill="#fbbf24" fill-opacity="0.18" stroke="#fbbf24" stroke-width="1"/>
+  <text x="762.0" y="197.5" fill="#fbbf24" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" text-anchor="middle">DEVIATION PERMIT</text>
+  <text x="58" y="198" fill="#fde68a" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">2. Required Rules</text>
+  <text x="58" y="217" fill="#cbd5e1" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.2">Must be obeyed unless a formal, documented Engineering Deviation Permit is reviewed and signed.</text>
+  <text x="58" y="234" fill="#cbd5e1" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.2">Example: Rule 11.4 (Casting integer hardware addresses to MMIO register pointers).</text>
+  <rect x="44" y="274" width="792" height="82" rx="10" fill="#11223b" stroke="#38bdf8" stroke-width="1.6"/>
+  <rect x="719" y="282" width="107" height="20" rx="10" fill="#38bdf8" fill-opacity="0.18" stroke="#38bdf8" stroke-width="1"/>
+  <text x="772.5" y="295.5" fill="#38bdf8" font-family="'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" text-anchor="middle">BEST PRACTICE</text>
+  <text x="58" y="296" fill="#bae6fd" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">3. Advisory Rules</text>
+  <text x="58" y="315" fill="#cbd5e1" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.2">Strong best-practice guidelines; deviations should be recorded internally without formal customer sign-off.</text>
+  <text x="58" y="332" fill="#cbd5e1" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.2">Example: Rule 16.4 (Every switch statement should contain a default clause).</text>
+</svg>

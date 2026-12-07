@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 390" width="900" height="390" role="img" aria-label="Copy-on-Write (COW) Page Fault Architecture">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111c33"/>
+    </linearGradient>
+    <linearGradient id="hdrGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#13203b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <marker id="arr-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fb7185"/>
+    </marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a78bfa"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#94a3b8"/>
+    </marker>
+    <pattern id="padHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#2a1220"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#be123c" stroke-width="2" opacity="0.55"/>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="900" height="390" rx="14" fill="url(#bgGrad)" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="0" y="0" width="900" height="58" rx="14" fill="url(#hdrGrad)"/>
+  <rect x="0" y="44" width="900" height="14" fill="url(#hdrGrad)"/>
+  <line x1="0" y1="58" x2="900" y2="58" stroke="#1e293b" stroke-width="1.2"/>
+  <circle cx="24" cy="29" r="5" fill="#fb7185"/>
+  <text x="40" y="27" fill="#f8fafc" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="15.5" font-weight="800">Copy-on-Write (COW) Page Fault Architecture</text>
+  <text x="40" y="45" fill="#94a3b8" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500">Linux defers physical memory duplication on fork() until either process attempts to mutate a shared page.</text>
+  <text x="215" y="84" fill="#38bdf8" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="800" text-anchor="middle">PHASE 1: AFTER fork() (SHARED READ-ONLY)</text>
+  <rect x="32" y="102" width="165" height="52" rx="10" fill="#11223b" stroke="#38bdf8" stroke-width="1.6"/>
+  <text x="114.5" y="132.5" fill="#f8fafc" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">Parent Page Table</text>
+  <rect x="32" y="174" width="165" height="52" rx="10" fill="#1e1938" stroke="#a78bfa" stroke-width="1.6"/>
+  <text x="114.5" y="204.5" fill="#f8fafc" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">Child Page Table</text>
+  <rect x="242" y="128" width="190" height="74" rx="10" fill="#271f0e" stroke="#fbbf24" stroke-width="1.6"/>
+  <text x="337.0" y="162.0" fill="#f8fafc" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">Shared Physical Page</text>
+  <text x="337.0" y="179.0" fill="#94a3b8" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="10.8" text-anchor="middle">Marked Read-Only (4 KB)</text>
+  <path d="M 197 128 L 238 152" fill="none" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr-sky)"/>
+  <path d="M 197 200 L 238 178" fill="none" stroke="#a78bfa" stroke-width="2" marker-end="url(#arr-violet)"/>
+  <path d="M 337 202 L 337 254 L 460 254" fill="none" stroke="#fb7185" stroke-width="2.2" marker-end="url(#arr-rose)"/>
+  <rect x="195" y="274" width="290" height="62" rx="10" fill="#2a1220" stroke="#fb7185" stroke-width="1.6"/>
+  <text x="340.0" y="302.0" fill="#fda4af" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">MMU Write Fault (Page Fault)</text>
+  <text x="340.0" y="319.0" fill="#94a3b8" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="10.8" text-anchor="middle">Triggered on first write by Parent or Child</text>
+  <path d="M 485 305 L 545 305 L 545 250" fill="none" stroke="#34d399" stroke-width="2.2" marker-end="url(#arr-emerald)"/>
+  <text x="688" y="84" fill="#34d399" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="800" text-anchor="middle">PHASE 2: AFTER KERNEL 4 KB COPY</text>
+  <rect x="506" y="102" width="165" height="52" rx="10" fill="#11223b" stroke="#38bdf8" stroke-width="1.6"/>
+  <text x="588.5" y="132.5" fill="#f8fafc" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">Parent Page Table</text>
+  <rect x="704" y="102" width="168" height="52" rx="10" fill="#11223b" stroke="#38bdf8" stroke-width="1.6"/>
+  <text x="788.0" y="125.0" fill="#f8fafc" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">Original Page</text>
+  <text x="788.0" y="142.0" fill="#94a3b8" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="10.8" text-anchor="middle">Read / Write</text>
+  <line x1="671" y1="128" x2="700" y2="128" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr-sky)"/>
+  <rect x="506" y="174" width="165" height="52" rx="10" fill="#1e1938" stroke="#a78bfa" stroke-width="1.6"/>
+  <text x="588.5" y="204.5" fill="#f8fafc" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">Child Page Table</text>
+  <rect x="704" y="174" width="168" height="52" rx="10" fill="#0f2622" stroke="#34d399" stroke-width="1.6"/>
+  <text x="788.0" y="197.0" fill="#f8fafc" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">Private Copy Page</text>
+  <text x="788.0" y="214.0" fill="#94a3b8" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="10.8" text-anchor="middle">New 4 KB • Read/Write</text>
+  <line x1="671" y1="200" x2="700" y2="200" stroke="#34d399" stroke-width="2" marker-end="url(#arr-emerald)"/>
+  <rect x="506" y="274" width="366" height="62" rx="10" fill="#0f2523" stroke="#10b981" stroke-width="1.3"/>
+  <text x="689" y="298" fill="#6ee7b7" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Zero-Copy fork() Optimization</text>
+  <text x="689" y="319" fill="#cbd5e1" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11" text-anchor="middle">Unmodified pages stay shared forever across processes.</text>
+</svg>
